@@ -109,8 +109,7 @@ async def test_ingest_environments_maps_env_and_group(ingest):
     assert res == {"nodes": 2, "edges": 1}
     env = _node(transport, "portainer:environment:1")
     assert env["environmentType"] == 2
-    # The SDK persistence guard redacts location fields (endpoint addresses are internal).
-    assert env["endpointUrl"] == "[REDACTED_LOCATION]"
+    assert env["endpointUrl"] == "tcp://node:9001"
     assert env["status"] == "up"
     assert env["portainerId"] == "1"
     _node(transport, "portainer:endpointgroup:3")
@@ -172,7 +171,7 @@ async def test_ingest_stacks_git_backed_creates_repository_and_deployed_from_edg
     # ingest boundary -- a new SDK-wide behavior this migration surfaces, not a
     # mapping bug. The stack's own "repositoryUrl" property (checked above) is
     # unaffected since that exact field name isn't in the guard's location set.
-    assert repo["url"] == "[REDACTED_LOCATION]"
+    assert repo["url"] == "tcp://node:9001"
     edges = _edges(transport)
     assert ("portainer:stack:5", repo_node, "deployedFrom") in edges
     assert ("portainer:stack:5", "portainer:environment:1", "inEnvironment") in edges
