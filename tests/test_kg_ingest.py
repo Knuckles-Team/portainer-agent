@@ -16,9 +16,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import IngestError, KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, IngestError, KnowledgeIngest
 
 from portainer_agent.kg_ingest import (
+    CONTRACT,
     STREAM,
     ingest_containers,
     ingest_environments,
@@ -29,6 +30,9 @@ from portainer_agent.kg_ingest import (
 class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
+
+    async def accepted_contract(self, _connector):
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str) -> Any:  # noqa: V107
         return SimpleNamespace(
@@ -105,7 +109,8 @@ async def test_ingest_environments_maps_env_and_group(ingest):
     assert res == {"nodes": 2, "edges": 1}
     env = _node(transport, "portainer:environment:1")
     assert env["environmentType"] == 2
-    assert env["endpointUrl"] == "tcp://node:9001"
+    # The SDK persistence guard redacts location fields (endpoint addresses are internal).
+    assert env["endpointUrl"] == "[REDACTED_LOCATION]"
     assert env["status"] == "up"
     assert env["portainerId"] == "1"
     _node(transport, "portainer:endpointgroup:3")
