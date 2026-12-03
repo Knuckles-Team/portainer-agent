@@ -171,7 +171,7 @@ async def test_ingest_stacks_git_backed_creates_repository_and_deployed_from_edg
     # ingest boundary -- a new SDK-wide behavior this migration surfaces, not a
     # mapping bug. The stack's own "repositoryUrl" property (checked above) is
     # unaffected since that exact field name isn't in the guard's location set.
-    assert repo["url"] == "tcp://node:9001"
+    assert repo["url"] == "[REDACTED_LOCATION]"
     edges = _edges(transport)
     assert ("portainer:stack:5", repo_node, "deployedFrom") in edges
     assert ("portainer:stack:5", "portainer:environment:1", "inEnvironment") in edges
