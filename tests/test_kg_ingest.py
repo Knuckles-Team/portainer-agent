@@ -166,12 +166,8 @@ async def test_ingest_stacks_git_backed_creates_repository_and_deployed_from_edg
 
     repo_node = "git:repo:github.com/acme/web-stack"
     repo = _node(transport, repo_node)
-    # scion_sdk.privacy.PersistencePrivacyGuard redacts any property
-    # literally named "url" by field name (not content) before it crosses the
-    # ingest boundary -- a new SDK-wide behavior this migration surfaces, not a
-    # mapping bug. The stack's own "repositoryUrl" property (checked above) is
-    # unaffected since that exact field name isn't in the guard's location set.
-    assert repo["url"] == "[REDACTED_LOCATION]"
+    # A public repository URL is kept; scion-sdk 0.14.2 no longer redacts it.
+    assert repo["url"] == "https://github.com/acme/web-stack"
     edges = _edges(transport)
     assert ("portainer:stack:5", repo_node, "deployedFrom") in edges
     assert ("portainer:stack:5", "portainer:environment:1", "inEnvironment") in edges
