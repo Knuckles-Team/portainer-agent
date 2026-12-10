@@ -20,7 +20,7 @@ def _capture_put(api):
         calls.append({"endpoint": endpoint, "data": data})
         return {"ok": True}
 
-    api._put = fake_put  # type: ignore[assignment]
+    api._put = fake_put
     return calls
 
 
@@ -66,7 +66,10 @@ def test_inject_git_auth_falls_back_to_gitlab_token(monkeypatch, api):
 def test_redeploy_preserves_env_and_injects_auth(monkeypatch, api):
     deployment_token = "synthetic-" + "deployment-token"
     monkeypatch.setenv("PORTAINER_GIT_TOKEN", deployment_token)
-    api.get_stack = lambda sid: {"Id": sid, "Env": [{"name": "SERVER", "value": "R820"}]}
+    api.get_stack = lambda sid: {
+        "Id": sid,
+        "Env": [{"name": "SERVER", "value": "R820"}],
+    }
     calls = _capture_put(api)
     api.redeploy_stack_git(stack_id=226, endpoint_id=3, pullImage=False)
     data = calls[0]["data"]
@@ -99,7 +102,7 @@ def _capture_post(api):
         calls.append({"endpoint": endpoint, "data": data})
         return {"ok": True}
 
-    api._post = fake_post  # type: ignore[assignment]
+    api._post = fake_post
     return calls
 
 

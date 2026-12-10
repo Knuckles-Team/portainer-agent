@@ -49,7 +49,7 @@ class Api(BaseApiClient):
             stack = self.get_stack(stack_id)
             if isinstance(stack, dict) and isinstance(stack.get("Env"), list):
                 kwargs["Env"] = stack["Env"]
-        except Exception:  # nosec B110 - best-effort env preservation
+        except Exception:  # best-effort env preservation
             pass
         return kwargs
 

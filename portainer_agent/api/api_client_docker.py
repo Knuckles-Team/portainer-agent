@@ -244,7 +244,7 @@ class Api(BaseApiClient):
 
     def get_stack_logs(self, endpoint_id: int, stack_id: int, **params) -> str:
         """Get logs for all containers/services in a stack."""
-        stack = self.get_stack(stack_id)  # type: ignore[attr-defined]
+        stack = self.get_stack(stack_id)
         stack_name = stack.get("Name")
         stack_type = stack.get("Type")
 
