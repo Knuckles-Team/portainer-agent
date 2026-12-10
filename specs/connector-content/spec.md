@@ -9,6 +9,7 @@ The `portainer-mcp` server serves its packaged skills, prompts and ontology to a
 ## Delivery mapping
 
 Component: portainer-agent connector
+Part: conn.infra.portainer-agent — portainer-agent
 
 Code: ../../portainer_agent/__init__.py
 
