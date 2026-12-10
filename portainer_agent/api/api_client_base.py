@@ -91,7 +91,7 @@ class BaseApiClient:
     def __init__(
         self,
         base_url: str = "http://localhost:9000",
-        token: str = "",  # nosec B107
+        token: str = "",
         tls_profile: ResolvedTLSProfile | None = None,
         timeout: int | None = None,
     ):

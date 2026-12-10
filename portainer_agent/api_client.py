@@ -4,10 +4,10 @@ try:
     from scion_sdk.exceptions import AuthError, UnauthorizedError
 except ImportError:
 
-    class AuthError(Exception):  # type: ignore[no-redef]
+    class AuthError(Exception):
         pass
 
-    class UnauthorizedError(Exception):  # type: ignore[no-redef]
+    class UnauthorizedError(Exception):
         pass
 
 

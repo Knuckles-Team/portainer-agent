@@ -59,13 +59,13 @@ class Api(BaseApiClient):
         }
         return self._put("ssl", data={k: v for k, v in body.items() if v is not None})
 
-    def backup(self, password: str = "") -> Any:  # nosec B107
+    def backup(self, password: str = "") -> Any:
         """Create a backup of Portainer data."""
         resp = self.session.post(self._url("backup"), json={"Password": password})
         resp.raise_for_status()
         return resp.content
 
-    def restore(self, file_content: bytes, password: str = "") -> bool:  # nosec B107
+    def restore(self, file_content: bytes, password: str = "") -> bool:
         """Restore Portainer data from a backup."""
         resp = self.session.post(
             self._url("restore"),
