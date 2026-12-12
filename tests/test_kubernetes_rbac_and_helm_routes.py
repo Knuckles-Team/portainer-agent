@@ -9,6 +9,10 @@ from unittest.mock import MagicMock
 
 import pytest
 
+pytestmark = [
+    pytest.mark.spec("CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004"),
+]
+
 from portainer_agent.api_client import PortainerApi
 
 
