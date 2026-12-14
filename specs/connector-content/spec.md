@@ -61,3 +61,28 @@ The fleet operator and the engine rely on this behaviour of `portainer-agent`: S
 |---|---|---|---|---|
 | FR-001 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_access_contracts.py::test_competency_contracts_certified |
+
+## Cross-connector use cases
+
+The Portainer environment record joins the host inventories other fleet connectors serve through the shared host key of the workload-inventory link. Each competency question joins it with the classes of at least two other fleet connectors.
+
+### CQ-1 Which Portainer environments run on a host that container-manager-mcp also reports as a swarm or Kubernetes node?
+
+- Join keys: host:{fqdn} from the environment address, lower-case, trailing dot removed (contract workload-inventory-link); the container-manager-mcp SwarmNode and K8sNode and the systems-manager HardwareNode carry the same key from the node host name
+- OWL: Environment hasLinkKey LinkKey; SwarmNode hasLinkKey LinkKey; K8sNode hasLinkKey LinkKey; the symmetric derived property sameHost joins every record that shares the key node
+- SHACL: every environment record carries at most one hasLinkKey whose key starts with host: and is lower-case
+- UQL: SELECT ?e ?n WHERE { ?e a :Environment ; core:sameHost ?n . ?n a :SwarmNode }
+
+### CQ-2 Which hosts run a Portainer environment and an Ansible-managed inventory host, and which jobs target them?
+
+- Join keys: host:{fqdn} from the environment address and from the ansible-tower-mcp inventory host name
+- OWL: Environment hasLinkKey LinkKey; Host hasLinkKey LinkKey; Job targets Host; sameHost is derived over the shared key node
+- SHACL: two records with the same key node name the same lower-case fully qualified host
+- UQL: SELECT ?e ?h ?j WHERE { ?e a :Environment ; core:sameHost ?h . ?h a :Host . ?j targets ?h }
+
+### CQ-3 Which hosts carry a Portainer environment, a systems-manager node and a home-assistant-agent device?
+
+- Join keys: host:{fqdn} from the environment address, the systems-manager node host name and the device hardware address (key kind device when the device has no host name)
+- OWL: Environment hasLinkKey LinkKey; HardwareNode hasLinkKey LinkKey; Device hasLinkKey LinkKey; sameHost is derived over the shared key node
+- SHACL: an address that is no host name carries no hasLinkKey and is counted as a refusal in the sync report
+- UQL: SELECT ?e ?n ?d WHERE { ?e a :Environment ; core:sameHost ?n, ?d . ?n a :HardwareNode . ?d a :Device }

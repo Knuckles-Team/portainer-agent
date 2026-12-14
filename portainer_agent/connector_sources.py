@@ -13,6 +13,14 @@ SOURCES = (
         source_id="portainer-environments",
         record_type="Environment",
         id_field="Id",
+        edges=[
+            {
+                "relationship": "hasLinkKey",
+                "target_field": "URL",
+                "contract": "workload-inventory-link",
+                "role": "peer",
+            }
+        ],
         preset={
             "doc_type": "environment",
             "params_style": "args",

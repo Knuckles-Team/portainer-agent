@@ -9,7 +9,7 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T003 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003 Served dispatch targets exist.
 - [x] T004 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004 Kubernetes RBAC and Helm chart reads call served routes.
 - [ ] T005 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R005 Adopt scion-sdk 0.10.0 import paths. Size: S, 1 PR, 30 minutes.
-- [x] T006 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R006 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
+- [x] T006 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R006 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
 - [ ] T007 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R007.1 Regenerate the client and the served surface from the pinned Portainer CE openapi description so the `auth` group's 1 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_auth_is_served` (planned).
 - [ ] T008 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R007.2 Regenerate the client and the served surface from the pinned Portainer CE openapi description so the `backup` group's 2 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_backup_is_served` (planned).
 - [ ] T009 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R007.3 Regenerate the client and the served surface from the pinned Portainer CE openapi description so the `custom_templates` group's 2 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_custom_templates_is_served` (planned).
@@ -40,3 +40,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T034 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R007.28 Regenerate the client and the served surface from the pinned Portainer CE openapi description so the `webhooks` group's 3 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_webhooks_is_served` (planned).
 - [ ] T035 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R007.29 Regenerate the client and the served surface from the pinned Portainer CE openapi description so the `websocket` group's 4 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_websocket_is_served` (planned).
 - [ ] T036 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R007.30 Regenerate the client and the served surface from the pinned Portainer CE openapi description so the 16 method-mismatched bindings match the description's methods; bound test `tests/test_surface_contracts.py::test_method_mismatches_are_reconciled` (planned).
+- [ ] T037 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R008 Declare the environment record a peer of the workload-inventory link.
