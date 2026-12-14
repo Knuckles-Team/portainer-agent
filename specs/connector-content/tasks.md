@@ -41,3 +41,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T035 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R007.29 Regenerate the client and the served surface from the pinned Portainer CE openapi description so the `websocket` group's 4 operations are served; bound test `tests/test_surface_contracts.py::test_tag_group_websocket_is_served` (planned).
 - [ ] T036 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R007.30 Regenerate the client and the served surface from the pinned Portainer CE openapi description so the 16 method-mismatched bindings match the description's methods; bound test `tests/test_surface_contracts.py::test_method_mismatches_are_reconciled` (planned).
 - [ ] T037 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R008 Declare the environment record a peer of the workload-inventory link.
+- [ ] T038 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R009 Reference the workload-identity link from the stack environment entry.

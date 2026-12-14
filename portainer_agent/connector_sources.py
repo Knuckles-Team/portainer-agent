@@ -35,6 +35,14 @@ SOURCES = (
         source_id="portainer-stacks",
         record_type="Stack",
         id_field="Id",
+        edges=[
+            {
+                "relationship": "protectedByApp",
+                "target_field": "Env[name=APP_ID].value",
+                "contract": "workload-identity-link",
+                "role": "reference",
+            }
+        ],
         preset={
             "doc_type": "stack",
             "params_style": "args",

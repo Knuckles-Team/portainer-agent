@@ -50,6 +50,12 @@
     rdfs:comment "Links a Stack, Container, Service, Image, Network or Volume to the Environment it lives in." ;
     rdfs:range core:Environment .
 
+:protectedByApp a owl:ObjectProperty ;
+    rdfs:subPropertyOf core:protectedByApp ;
+    rdfs:label "protected by app" ;
+    rdfs:comment "Links a Stack to the shared application key node named by its APP_ID environment entry (workload-identity-link, reference role)." ;
+    rdfs:domain :Stack .
+
 :partOfEndpointGroup a owl:ObjectProperty ;
     rdfs:label "part of endpoint group" ;
     rdfs:comment "Links an Environment to its owning EndpointGroup." ;
