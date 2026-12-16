@@ -86,3 +86,5 @@ The Portainer environment record joins the host inventories other fleet connecto
 - OWL: Environment hasLinkKey LinkKey; HardwareNode hasLinkKey LinkKey; Device hasLinkKey LinkKey; sameHost is derived over the shared key node
 - SHACL: an address that is no host name carries no hasLinkKey and is counted as a refusal in the sync report
 - UQL: SELECT ?e ?n ?d WHERE { ?e a :Environment ; core:sameHost ?n, ?d . ?n a :HardwareNode . ?d a :Device }
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012; it resolves against pipelines' main when its hosting PR merges).

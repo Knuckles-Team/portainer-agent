@@ -1,4 +1,7 @@
 # Portainer Agent
+**Narrated overview:** [watch the video (about a minute)](https://github.com/Knuckles-Team/portainer-agent/releases/download/video-0.1.0/final.mp4) ·
+[poster frame](https://github.com/Knuckles-Team/portainer-agent/releases/download/video-0.1.0/poster.png)
+
 ## CLI or API | MCP | Agent
 
 ![PyPI - Version](https://img.shields.io/pypi/v/portainer-agent)
