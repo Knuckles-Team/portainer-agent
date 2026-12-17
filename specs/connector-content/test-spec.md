@@ -16,6 +16,10 @@ Each proving test above includes the refusal or error case that its row names. A
 Run `uv run pytest tests` and `pre-commit run --all-files` from the repository root. A planned test is added by the code change that lands the row.
 | T-003 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003` | `tests/test_served_dispatch_targets_exist.py` | Every referenced client method exists. |
 | T-004 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004` | `tests/test_kubernetes_rbac_and_helm_routes.py` | RBAC reads use the served routes; the Helm chart listing sends `repo`. |
+| T-005 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011` | `tests/test_agent_rows.py` | The prompt `portainer-mcp-access-administrator` has exactly one row and the row names only tools the prompt holds. |
+| T-006 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012` | `tests/test_agent_rows.py` | The prompt `portainer-mcp-container-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-007 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R013` | `tests/test_agent_rows.py` | The prompt `portainer-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-008 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R014` | `tests/test_agent_rows.py` | The prompt `portainer-mcp-release-deployer` has exactly one row and the row names only tools the prompt holds. |
 
 ## Adoption of scion-sdk 0.10.0 (`CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R005`)
 

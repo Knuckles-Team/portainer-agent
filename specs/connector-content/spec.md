@@ -44,11 +44,19 @@ The fleet operator and the engine rely on this behaviour of `portainer-agent`: S
 
 - **FR-001**: Default content. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Declare access contracts for the competency reads of portainer-agent. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Portainer access administrator agent. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011`.
+- **FR-004**: Portainer container operator agent. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012`.
+- **FR-005**: Portainer operator agent. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R013`.
+- **FR-006**: Portainer release deployer agent. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R014`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001`.
 - **SC-002**: Test: `tests/test_access_contracts.py::test_competency_contracts_certified` (L2) runs the connector ontology certification and validates each recording against its contract. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `portainer-mcp-access-administrator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011`.
+- **SC-004**: The prompt `portainer-mcp-container-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012`.
+- **SC-005**: The prompt `portainer-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R013`.
+- **SC-006**: The prompt `portainer-mcp-release-deployer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R014`.
 
 ## Assumptions
 
@@ -61,6 +69,10 @@ The fleet operator and the engine rely on this behaviour of `portainer-agent`: S
 |---|---|---|---|---|
 | FR-001 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_access_contracts.py::test_competency_contracts_certified |
+| FR-003 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-005 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012` | [plan.md](plan.md) | T-006 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R013` | [plan.md](plan.md) | T-007 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R014` | [plan.md](plan.md) | T-008 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
