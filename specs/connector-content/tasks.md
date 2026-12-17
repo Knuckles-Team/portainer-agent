@@ -47,3 +47,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T041 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012 Portainer container operator agent.
 - [ ] T042 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R013 Portainer operator agent.
 - [ ] T043 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R014 Portainer release deployer agent.
+- [ ] T044 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R015 Every hand-written tool states its effect: read, write or destructive.
