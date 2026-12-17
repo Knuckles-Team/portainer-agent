@@ -147,13 +147,21 @@
     },
     "guardrails": {
       "approval_required": [
+        "portainer_create_kubernetes_stack_from_repository",
+        "portainer_create_kubernetes_stack_from_string",
+        "portainer_create_standalone_stack_from_repository",
+        "portainer_create_standalone_stack_from_string",
+        "portainer_create_swarm_stack_from_repository",
+        "portainer_create_swarm_stack_from_string",
         "portainer_delete_custom_template",
         "portainer_delete_helm_release",
         "portainer_delete_stack",
         "portainer_delete_user_helm_repository",
+        "portainer_install_helm_chart",
         "portainer_migrate_stack",
         "portainer_redeploy_stack_git",
         "portainer_rollback_helm_release",
+        "portainer_start_stack",
         "portainer_stop_stack",
         "portainer_update_stack",
         "portainer_update_stack_git"

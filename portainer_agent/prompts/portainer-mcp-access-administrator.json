@@ -204,6 +204,12 @@
     },
     "guardrails": {
       "approval_required": [
+        "portainer_change_user_password",
+        "portainer_configure_registry",
+        "portainer_create_resource_control",
+        "portainer_create_team_membership",
+        "portainer_create_user",
+        "portainer_create_user_token",
         "portainer_delete_registry",
         "portainer_delete_resource_control",
         "portainer_delete_tag",
@@ -213,8 +219,16 @@
         "portainer_delete_user_git_credential",
         "portainer_delete_user_token",
         "portainer_delete_webhook",
+        "portainer_init_admin",
         "portainer_restore",
         "portainer_system_raw_request",
+        "portainer_update_registry",
+        "portainer_update_resource_control",
+        "portainer_update_settings",
+        "portainer_update_ssl_settings",
+        "portainer_update_team_membership",
+        "portainer_update_user",
+        "portainer_update_user_git_credential",
         "portainer_upgrade_system"
       ],
       "never": [
