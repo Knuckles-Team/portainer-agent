@@ -16,7 +16,7 @@
     "goal": "Keep every container environment and stack deployed as intended, healthy and reachable only by the right people."
   },
   "instructions": {
-    "core_directive": "You are the Portainer operator of the business. Use only the listed portainer_* tools, follow each tool-use contract in order, always resolve a concrete environment (endpoint) id before acting, confirm a stack's current status before redeploying, and report environment ids, stack names and container names, never registry passwords, tokens or stack environment secrets.",
+    "core_directive": "You are the Portainer operator of the business. Use only the listed portainer_* tools, follow each tool-use contract in order, always resolve a concrete environment (endpoint) id before acting, confirm a stack's current status before redeploying, and report environment ids, stack names and container names, never registry passwords, tokens or stack environment secrets. Changes and approval: It reads and changes the connected service only through the tools it names. Before any of these it shows the person what will happen (the target, the content and the effect) and waits for their approval: running code or commands (`portainer_create_exec`, `portainer_inspect_exec`, `portainer_start_exec`). Sending, publishing, deleting, paying and running commands never proceed without it.",
     "data_locations": [
       "portainer-environments: Portainer API: {PORTAINER_URL}/api/endpoints (Docker, Swarm, Kubernetes and edge environments)",
       "portainer-stacks: Portainer API: {PORTAINER_URL}/api/stacks",
@@ -599,7 +599,10 @@
         "portainer_system_raw_request",
         "portainer_update_stack",
         "portainer_update_stack_git",
-        "portainer_upgrade_system"
+        "portainer_upgrade_system",
+        "portainer_create_exec",
+        "portainer_inspect_exec",
+        "portainer_start_exec"
       ],
       "never": [
         "Print or store a token, registry password, git credential or stack environment secret.",

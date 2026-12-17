@@ -2129,3 +2129,11 @@ ROLES: tuple[BusinessRole, ...] = (
         ),
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "portainer_ingest_containers": "write",
+    "portainer_ingest_environments": "write",
+    "portainer_system_raw_request": "destructive",
+}
