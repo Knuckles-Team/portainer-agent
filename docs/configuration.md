@@ -62,6 +62,33 @@ quarantine records that cannot satisfy that contract; never silently widen a
 tenant scope. Logs and reports should contain counts, status, and opaque
 references only.
 
+## Git-backed stack deployment
+
+Portainer's stored per-stack git credentials are often short-lived and expire, which
+makes git redeploys fail. When `PORTAINER_GIT_TOKEN` (or, as a fallback, `GITLAB_TOKEN`)
+is set, `update_stack_git` and `redeploy_stack_git` attach HTTP basic authentication
+automatically, using `PORTAINER_GIT_USERNAME` as the user name (default `oauth2`).
+Credentials the caller passes explicitly are never overridden. `redeploy_stack_git` also
+re-reads the stack's existing `Env` and passes it back when none is given, because
+Portainer otherwise resets the stack environment to the redeploy payload. Supply the git
+token through the runtime secret boundary, not a checked-in file.
+
+## Tool visibility filtering
+
+The server policy limits which tools a client can see. It comes from the
+`MCP_ENABLED_TOOLS` / `MCP_DISABLED_TOOLS` and `MCP_ENABLED_TAGS` /
+`MCP_DISABLED_TAGS` variables (comma-separated) or the `--tools` / `--toolsets` and
+`--disabled-tools` / `--disabled-toolsets` startup flags. The filter is implemented by
+`scion-sdk`.
+
+An HTTP client may only narrow that policy, never widen it. Allow-lists intersect with the
+server policy and deny-lists are added to it. A client narrows through query parameters
+(`tools`, `toolsets`, `disabled_tools`, `disabled_toolsets`, `tags`, `disabled_tags`) or
+headers (`x-mcp-enabled-tools`, `x-mcp-disabled-tools`, `x-mcp-enabled-tags`,
+`x-mcp-disabled-tags`), for example `?tools=tool1,tool2&tags=tag1`. A malformed filter,
+and a free-text query filter (`q`, `query`, `search`), expose no tools at all. There is no
+semantic tool resolution.
+
 ## Deployment verification
 
 1. Validate the capability bundle and skill metadata against the installed tool
