@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R015)."""
+"""Every hand-written tool states its effect (CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R016)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R015")
+pytestmark = pytest.mark.spec("CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R016")
 
 PACKAGE = "portainer_agent"
 
