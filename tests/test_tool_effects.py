@@ -338,10 +338,7 @@ def test_every_served_tool_matches_the_effect_table():
         annotations = tool.annotations
         assert annotations is not None, f"{tool_name} serves no annotations"
         assert annotations.read_only_hint is (effect == tool_effects.READ), tool_name
-        assert annotations.destructive_hint is (effect == tool_effects.WRITE), (
-            f"{tool_name}: served destructive_hint {annotations.destructive_hint} "
-            f"for table effect {effect}"
-        )
+        assert annotations.destructive_hint is (effect == tool_effects.WRITE), tool_name
 
     # The declared reads are exactly the hardcoded sets: value-bearing,
     # write-verb and local-side-effect reads are table writes, and only
@@ -369,10 +366,7 @@ def test_every_served_tool_matches_the_effect_table():
         owners = functions[method]
         assert owners, f"{tool_name} resolves to no Api method"
         for owner in owners:
-            assert is_declared_destructive(owner), (
-                f"{tool_name}: Api method {method} has no explicit "
-                "@destructive_operation declaration"
-            )
+            assert is_declared_destructive(owner), f"{tool_name}: {method} undeclared"
 
     # Every declared Api method carries its `# Row:` comment.
     for tool_name in sorted(tool_effects.DECLARED):
