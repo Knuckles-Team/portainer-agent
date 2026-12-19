@@ -53,6 +53,10 @@ class Api(BaseApiClient):
             pass
         return kwargs
 
+    # Stack reads stay un-modeled (row R011): the upstream body can hold
+    # GitConfig Git credentials, and the access contract consumes
+    # GitConfig.URL, so no closed model can be built without dropping a
+    # field a consumer needs — these tools are declared destructive instead.
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_stacks(
         self,
@@ -68,7 +72,6 @@ class Api(BaseApiClient):
         """Get a specific stack."""
         return self._get(f"stacks/{stack_id}")
 
-    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     # The not-found path answers a soft error payload, so the response cannot
     # be closed by one named model; the tool is declared destructive instead.
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011

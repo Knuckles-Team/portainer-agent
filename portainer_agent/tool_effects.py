@@ -384,8 +384,6 @@ CLOSED_OUTPUT_MODELS: dict[str, type] = {
     "portainer_get_settings": api_models.SettingsView,
     "portainer_get_user_git_credential": api_models.GitCredentialView,
     "portainer_get_user_git_credentials": api_models.GitCredentialView,
-    "portainer_authenticate": api_models.AuthenticateView,
-    "portainer_validate_oauth": api_models.AuthenticateView,
     "portainer_configure_registry": api_models.RegistryConfigureView,
     "portainer_get_registries": api_models.RegistryView,
     "portainer_get_registry": api_models.RegistryView,

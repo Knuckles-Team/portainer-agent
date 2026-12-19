@@ -74,7 +74,6 @@ EXPECTED_MODEL_FIELDS: dict[str, tuple[str, ...]] = {
         "creationDate",
         "userId",
     ),
-    "AuthenticateView": ("jwt",),
     "RegistryConfigureView": ("configured",),
     "SettingsView": (
         "AllowBindMountsForRegularUsers",

@@ -112,13 +112,6 @@ class GitCredentialView(TypedDict):
     userId: int
 
 
-class AuthenticateView(TypedDict):
-    """The documented auth response (auth.authenticateResponse): the session
-    token itself. Both /auth and /auth/oauth/validate answer this shape."""
-
-    jwt: str
-
-
 class RegistryConfigureView(TypedDict):
     """The registry-configure endpoint answers 204 No Content."""
 
@@ -235,11 +228,6 @@ def project_git_credential(body: Any) -> GitCredentialView:
 def project_git_credentials(body: Any) -> list[GitCredentialView]:
     """Project Git credential records onto the allowlist (passwords dropped)."""
     return cast(list[GitCredentialView], _pick_list(body, GitCredentialView))
-
-
-def project_authenticate(body: Any) -> AuthenticateView:
-    """Project the auth response onto its documented field."""
-    return cast(AuthenticateView, _pick(body, AuthenticateView))
 
 
 def project_registry_configure() -> RegistryConfigureView:
