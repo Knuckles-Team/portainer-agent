@@ -88,6 +88,10 @@ def __dir__() -> list[str]:
 
 from scion_sdk.connector import Connector
 
+# Imported before the connector is declared: the import runs the effect
+# mechanism's declaration pass (every declared tool's Api method becomes
+# explicitly destructive) before the server is built from these classes.
+from portainer_agent import tool_effects
 from portainer_agent.api_client import PortainerApi
 from portainer_agent.auth import get_client
 
@@ -95,5 +99,6 @@ connector = Connector(
     api=PortainerApi,
     get_client=get_client,
     tools="portainer_agent.mcp_server",
+    extra_registrations=(tool_effects.register_tool_effects,),
     instructions="portainer-agent MCP Server — Condensed Action-Routed Tools.",
 )

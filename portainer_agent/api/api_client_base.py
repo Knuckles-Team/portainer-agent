@@ -196,6 +196,7 @@ class BaseApiClient:
             params["start"] = offset
         return self._get(endpoint, params=params)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def request(
         self,
         method: str,

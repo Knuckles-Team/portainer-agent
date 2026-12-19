@@ -13,15 +13,18 @@ class Api(BaseApiClient):
         """Get a specific edge group."""
         return self._get(f"edge_groups/{group_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_edge_group(self, name: str, **kwargs) -> dict:
         """Create an edge group."""
         data = {"Name": name, **kwargs}
         return self._post("edge_groups", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_edge_group(self, group_id: int, **kwargs) -> dict:
         """Update an edge group."""
         return self._put(f"edge_groups/{group_id}", data=kwargs)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_edge_group(self, group_id: int) -> bool:
         """Delete an edge group."""
         return self._delete(f"edge_groups/{group_id}")
@@ -34,6 +37,7 @@ class Api(BaseApiClient):
         """Get a specific edge job."""
         return self._get(f"edge_jobs/{job_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_edge_job_from_string(
         self, name: str, file_content: str, **kwargs
     ) -> dict:
@@ -41,10 +45,12 @@ class Api(BaseApiClient):
         data = {"Name": name, "FileContent": file_content, **kwargs}
         return self._post("edge_jobs/create/string", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_edge_job(self, job_id: int, **kwargs) -> dict:
         """Update an edge job."""
         return self._put(f"edge_jobs/{job_id}", data=kwargs)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_edge_job(self, job_id: int) -> bool:
         """Delete an edge job."""
         return self._delete(f"edge_jobs/{job_id}")
@@ -69,6 +75,7 @@ class Api(BaseApiClient):
         """Get a specific edge stack."""
         return self._get(f"edge_stacks/{stack_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_edge_stack_from_string(
         self, name: str, file_content: str, edge_groups: list[int], **kwargs
     ) -> dict:
@@ -81,6 +88,7 @@ class Api(BaseApiClient):
         }
         return self._post("edge_stacks/create/string", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_edge_stack_from_repository(
         self, name: str, repo_url: str, edge_groups: list[int], **kwargs
     ) -> dict:
@@ -93,10 +101,12 @@ class Api(BaseApiClient):
         }
         return self._post("edge_stacks/create/repository", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_edge_stack(self, stack_id: int, **kwargs) -> dict:
         """Update an edge stack."""
         return self._put(f"edge_stacks/{stack_id}", data=kwargs)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_edge_stack(self, stack_id: int) -> bool:
         """Delete an edge stack."""
         return self._delete(f"edge_stacks/{stack_id}")

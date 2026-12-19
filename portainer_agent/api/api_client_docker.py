@@ -27,6 +27,7 @@ class Api(BaseApiClient):
             self._docker_url(endpoint_id, "containers/json"), params=params
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_container(
         self, endpoint_id: int, config: dict, name: str | None = None
     ) -> dict:
@@ -69,11 +70,13 @@ class Api(BaseApiClient):
             params={"stream": stream},
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def start_container(self, endpoint_id: int, container_id: str) -> bool:
         """Start a container."""
         self._post(self._docker_url(endpoint_id, f"containers/{container_id}/start"))
         return True
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def stop_container(
         self, endpoint_id: int, container_id: str, timeout: int | None = None
     ) -> bool:
@@ -85,6 +88,7 @@ class Api(BaseApiClient):
         )
         return True
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def restart_container(
         self, endpoint_id: int, container_id: str, timeout: int | None = None
     ) -> bool:
@@ -96,12 +100,14 @@ class Api(BaseApiClient):
         )
         return True
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def remove_container(self, endpoint_id: int, container_id: str, **params) -> bool:
         """Remove a container."""
         return self._delete(
             self._docker_url(endpoint_id, f"containers/{container_id}"), params=params
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def prune_containers(self, endpoint_id: int, filters: dict | None = None) -> dict:
         """Delete unused containers."""
         params = {"filters": filters} if filters else {}
@@ -131,6 +137,7 @@ class Api(BaseApiClient):
             self._docker_url(endpoint_id, f"services/{service_id}/logs"), params=params
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def remove_service(self, endpoint_id: int, service_id: str) -> bool:
         """Remove a Swarm service."""
         return self._delete(self._docker_url(endpoint_id, f"services/{service_id}"))
@@ -147,12 +154,14 @@ class Api(BaseApiClient):
         """Get image history."""
         return self._get(self._docker_url(endpoint_id, f"images/{image_name}/history"))
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def remove_image(self, endpoint_id: int, image_name: str, **params) -> bool:
         """Remove an image."""
         return self._delete(
             self._docker_url(endpoint_id, f"images/{image_name}"), params=params
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def prune_images(self, endpoint_id: int, filters: dict | None = None) -> dict:
         """Delete unused images."""
         params = {"filters": filters} if filters else {}
@@ -166,14 +175,17 @@ class Api(BaseApiClient):
         """Inspect a network."""
         return self._get(self._docker_url(endpoint_id, f"networks/{network_id}"))
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_network(self, endpoint_id: int, config: dict) -> dict:
         """Create a network."""
         return self._post(self._docker_url(endpoint_id, "networks/create"), data=config)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def remove_network(self, endpoint_id: int, network_id: str) -> bool:
         """Remove a network."""
         return self._delete(self._docker_url(endpoint_id, f"networks/{network_id}"))
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def prune_networks(self, endpoint_id: int, filters: dict | None = None) -> dict:
         """Delete unused networks."""
         params = {"filters": filters} if filters else {}
@@ -187,10 +199,12 @@ class Api(BaseApiClient):
         """Inspect a volume."""
         return self._get(self._docker_url(endpoint_id, f"volumes/{volume_name}"))
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_volume(self, endpoint_id: int, config: dict) -> dict:
         """Create a volume."""
         return self._post(self._docker_url(endpoint_id, "volumes/create"), data=config)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def remove_volume(
         self, endpoint_id: int, volume_name: str, force: bool = False
     ) -> bool:
@@ -200,11 +214,13 @@ class Api(BaseApiClient):
             params={"force": force},
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def prune_volumes(self, endpoint_id: int, filters: dict | None = None) -> dict:
         """Delete unused volumes."""
         params = {"filters": filters} if filters else {}
         return self._post(self._docker_url(endpoint_id, "volumes/prune"), data=params)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_exec(self, endpoint_id: int, container_id: str, config: dict) -> dict:
         """Create an exec instance."""
         return self._post(
@@ -212,6 +228,7 @@ class Api(BaseApiClient):
             data=config,
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def start_exec(self, endpoint_id: int, exec_id: str, config: dict) -> Any:
         """Start an exec instance."""
         return self._post(
