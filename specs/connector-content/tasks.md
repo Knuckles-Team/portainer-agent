@@ -43,3 +43,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T037 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R008 Declare the environment record a peer of the workload-inventory link.
 - [ ] T038 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R009 Reference the workload-identity link from the stack environment entry.
 - [ ] T039 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R010 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T040 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011 Serve the closed named output models of the configuration and credential reads: one allowlist TypedDict per read, the Api method narrows the upstream body, the value-bearing reads are declared destructive, bind the model test.
+- [ ] T041 [US1] CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012 Declare every write tool destructive and every value-bearing tool destructive at import time through the one mechanism module, align every served annotation with the effect table at registration and bind the enumeration test.

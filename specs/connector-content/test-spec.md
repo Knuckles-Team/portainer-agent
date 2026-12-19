@@ -6,6 +6,8 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py::test_default_content_surfaces`, `tests/test_ontology_one_schema.py` (planned) | `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. |
 | T-002 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002` | `tests/test_access_contracts.py::test_competency_contracts_certified` (planned) | Test: `tests/test_access_contracts.py::test_competency_contracts_certified` (L2) runs the connector ontology certification and validates each recording against its contract. |
+| T-040 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011` | `tests/test_tool_effects.py::test_config_reads_serve_closed_named_models` (planned) | The served output schema of every modeled read is closed and names its model, the model field sets equal the documented upstream allowlist, no model field is named secret, token, password, key or credential, and a run-time-minted extra secret-like field of a fake upstream body is dropped before the reply leaves the connector. |
+| T-041 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012` | `tests/test_tool_effects.py::test_every_served_tool_matches_the_effect_table` (planned) | The enumeration table covers every served tool and fails for an undeclared one, the served annotations equal the table, every table write and every value-bearing tool carries the explicit declaration on its Api method, and removing one declaration or serving one raw upstream dict through a modeled tool fails the bound tests. |
 
 ## Negative and boundary cases
 

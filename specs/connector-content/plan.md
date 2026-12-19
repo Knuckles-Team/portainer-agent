@@ -243,6 +243,8 @@ None. The constitution check passed.
 
 - `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001`: `portainer-mcp` in `pyproject.toml` runs `scion_sdk.cli:serve`, which builds the server from the `scion_sdk.connector` entry point `portainer_agent:connector` (`portainer_agent/__init__.py:94`); the SDK `Connector` then lists the packaged skills, ontology and prompts.
 - `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002`: arbora `fleet.call` reaches the existing read tool of `portainer_agent/mcp_server.py`, whose result is validated against the `ac:AccessContract` rows declared in `portainer_agent/ontology/access_contracts.ttl`.
+- `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011`: the MCP caller invokes a configuration or credential read tool; the served tool runs its Api method in `portainer_agent/api/api_client_*.py`, the method projects the upstream REST body onto the allowlist of its named model in `portainer_agent/api/api_models.py`, and only those fields leave the connector; value-bearing reads arrive at the caller behind the runtime confirmation gate armed by their declaration.
+- `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012`: the import of `portainer_agent` runs the declaration pass of `portainer_agent/tool_effects.py`, which declares every table write and value-bearing tool destructive on its Api method; when `scion_sdk.connector.build_server` registers the surface, the annotation pass of the same module aligns every served tool's annotations with the effect table; a caller invoking a declared tool passes through the SDK runtime confirmation gate before the Api method runs.
 
 ## Cross-repo seams
 

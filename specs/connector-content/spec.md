@@ -39,16 +39,22 @@ The fleet operator and the engine rely on this behaviour of `portainer-agent`: S
 
 - The vendor service is unreachable or rejects the credential: the connector returns the SDK typed error and never a partial result.
 - An argument outside the documented inputs is refused with the SDK typed refusal and causes no effect on the vendor service.
+- If `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011` is not met, its proving test fails: a configuration or credential read serves an open or unnamed output model, or leaks a key outside its allowlist.
+- If `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012` is not met, its proving test fails: a served annotation deviates from the effect table, or a write tool or a value-bearing tool lacks its explicit declaration.
 
 ## Requirements
 
 - **FR-001**: Default content. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Declare access contracts for the competency reads of portainer-agent. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Every read tool returning configuration or credential-capable data has a closed named output model, and value-bearing tools are destructive. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011`.
+- **FR-004**: Every write tool is explicitly declared destructive and every served tool carries the fleet effect annotation. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001`.
 - **SC-002**: Test: `tests/test_access_contracts.py::test_competency_contracts_certified` (L2) runs the connector ontology certification and validates each recording against its contract. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002`.
+- **SC-003**: Every served configuration or credential read serves a closed named output model and drops every key outside its allowlist; every value-bearing read is declared destructive. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011`.
+- **SC-004**: The whole-repo effect check reports 0 violations: every write declared, every value-bearing tool declared and served destructive, every served annotation matched, every required schema closed. Rows: `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011`, `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012`.
 
 ## Assumptions
 
@@ -61,6 +67,8 @@ The fleet operator and the engine rely on this behaviour of `portainer-agent`: S
 |---|---|---|---|---|
 | FR-001 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001` | plan.md Production caller chain | T-001 | tests/test_default_content_surfaces.py::test_default_content_surfaces |
 | FR-002 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002` | plan.md Production caller chain | T-002 | tests/test_access_contracts.py::test_competency_contracts_certified |
+| FR-003 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-040 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012` | [plan.md](plan.md) | T-041 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
