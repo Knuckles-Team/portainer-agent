@@ -28,7 +28,7 @@ from typing import Any, TypedDict, cast
 
 try:  # the locked environment ships pyyaml (via fastmcp-slim); never required
     import yaml
-except ImportError:  # pragma: no cover
+except ImportError:
     yaml = None
 
 

@@ -5,7 +5,11 @@ serves a closed named output model whose field set is the documented
 upstream allowlist; no field is named secret, token, password, key or
 credential; a run-time-minted secret-like field of a fake upstream body is
 dropped before the reply leaves the connector (the Api method returns the
-allowlist pick, never the raw upstream body).
+allowlist pick, never the raw upstream body). The optional-YAML guard of
+the kubeconfig projection is covered too
+(``test_the_kubeconfig_projection_refuses_a_yaml_body_without_a_parser``):
+with the yaml import halted the module fails closed on a YAML body, so the
+guard's import fallback carries no uncovered line.
 
 R012 (``test_every_served_tool_matches_the_effect_table``): the explicit
 tool-to-effect table covers every served tool and the served annotations
@@ -18,11 +22,14 @@ removing a declaration or editing the mechanism table fails this test.
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 import re
 import secrets
+import sys
 from pathlib import Path
 from typing import Any
 
+import pytest
 from scion_sdk.connector import build_server
 from scion_sdk.mcp.destructive import is_declared_destructive
 
@@ -316,6 +323,38 @@ def test_config_reads_serve_closed_named_models():
     reply = _stubbed(UsersApi, _get=git_credential_body).get_user_git_credential(1, 3)
     assert tuple(reply) == EXPECTED_MODEL_FIELDS["GitCredentialView"]
     assert not _contains_value(reply, minted), "a minted secret left the connector"
+
+
+def test_the_kubeconfig_projection_refuses_a_yaml_body_without_a_parser():
+    """The optional-YAML guard of the kubeconfig projection fails closed.
+
+    The module imports yaml only when the locked environment ships one (a
+    transitive dependency, never required). With the import halted the module
+    still loads, ``yaml`` stays None, the JSON document form still projects,
+    and a YAML body is refused with a ValueError: the guard's ImportError
+    handler runs and the projection never reaches an attribute error on the
+    None parser, never serving a body it cannot close.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "api_models_without_yaml", API_DIR / "api_models.py"
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    had_yaml = "yaml" in sys.modules
+    previous = sys.modules.get("yaml")
+    sys.modules["yaml"] = None
+    try:
+        spec.loader.exec_module(module)
+        assert module.yaml is None
+        projected = module.project_kubernetes_config('{"kind": "Config"}')
+        assert projected["kind"] == "Config"
+        with pytest.raises(ValueError, match="no YAML parser is available"):
+            module.project_kubernetes_config("kind: Config\n")
+    finally:
+        if had_yaml:
+            sys.modules["yaml"] = previous
+        else:
+            sys.modules.pop("yaml", None)
 
 
 # spec: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
