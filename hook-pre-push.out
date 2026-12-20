@@ -1,0 +1,89 @@
+[WARNING] The 'rev' field of repo 'https://github.com/Knuckles-Team/pipelines' appears to be a mutable reference (moving tag / branch).  Mutable references are never updated after first install and are not supported.  See https://pre-commit.com/#using-the-latest-version-for-a-repository for more details.  Hint: `pre-commit autoupdate` often fixes this.
+trim trailing whitespace........................................................................................................................Passed
+fix end of files................................................................................................................................Passed
+Connector standard - no committed central files, shared codespell, security checks, API parity, skills, connector surface.......................Passed
+Secrets and identity - credentials, host/identity data, commit identities.......................................................................Passed
+Spec - standard, contract coverage, decomposition, computed status (never tracked), spec-graph laws and Spec trailers...........................Failed
+- hook id: spec
+- exit code: 1
+
+states-publish: skipped (no arbora endpoint configured)
+spec-standard: specs/connector-content: analyze: plan.md Phase 1: Design lacks an answer for 'Owner'
+spec-standard: specs/connector-content: analyze: plan.md Phase 1: Design lacks an answer for 'Cohesion'
+spec-standard: specs/connector-content: analyze: plan.md Phase 1: Design lacks an answer for 'Dependency direction'
+spec-standard: specs/connector-content: analyze: plan.md Phase 1: Design lacks an answer for 'Interface depth'
+spec-standard: specs/connector-content: analyze: plan.md Phase 1: Design lacks an answer for 'Special cases'
+spec-standard: specs/connector-content: analyze: plan.md Phase 1: Design lacks an answer for 'State'
+spec-standard: specs/connector-content: analyze: plan.md Phase 1: Design lacks an answer for 'Environment'
+spec-standard: specs/connector-content: analyze: plan.md: contracts/ exists but the plan lists no seam
+ADV spec-standard: specs/connector-content: analyze: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003 behaviour row lacks a 'Caller chain:' sentence from the entry point to the new code (advisory: spec not touched)
+ADV spec-standard: specs/connector-content: analyze: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003 behaviour row lacks a 'Shape:' sentence naming the files, types and the helper to reuse (advisory: spec not touched)
+ADV spec-standard: specs/connector-content: analyze: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003 behaviour row lacks a test as path::name (advisory: spec not touched)
+ADV spec-standard: specs/connector-content: analyze: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004 behaviour row lacks a 'Caller chain:' sentence from the entry point to the new code (advisory: spec not touched)
+ADV spec-standard: specs/connector-content: analyze: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004 behaviour row lacks a 'Shape:' sentence naming the files, types and the helper to reuse (advisory: spec not touched)
+ADV spec-standard: specs/connector-content: analyze: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004 behaviour row lacks a test as path::name (advisory: spec not touched)
+ADV spec-standard: specs/connector-content: READY-SECTION research.md: missing section '## Grounding' (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-SECTION research.md: missing section '## Assumptions' (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-SECTION research.md: missing section '## Gap sweep' (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-SECTION research.md: missing section '## Contradictions' (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-SECTION research.md: missing section '## Alternatives' (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-SECTION research.md: missing section '## Review' (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-GAP-ITEM research.md: Gap sweep item 'crud' is missing (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-GAP-ITEM research.md: Gap sweep item 'consumers' is missing (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-GAP-ITEM research.md: Gap sweep item 'config' is missing (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-GAP-ITEM research.md: Gap sweep item 'docs' is missing (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-GAP-ITEM research.md: Gap sweep item 'observability' is missing (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-GAP-ITEM research.md: Gap sweep item 'security-privacy' is missing (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-GAP-ITEM research.md: Gap sweep item 'performance' is missing (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-GAP-ITEM research.md: Gap sweep item 'deploy' is missing (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-GAP-ITEM research.md: Gap sweep item 'non-goals' is missing (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-CONTRA-SCOPE research.md: Contradictions has no 'same-repo:' line (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-CONTRA-SCOPE research.md: Contradictions has no 'cross-repo-index:' line (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-CONTRA-SCOPE research.md: Contradictions has no 'constitution:' line (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-CONTRA-SCOPE research.md: Contradictions has no 'ecosystem-boundaries:' line (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-FM-MISSING CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001 test-spec.md: no failure-mode matrix row (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-FM-MISSING CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002 test-spec.md: no failure-mode matrix row (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-FM-MISSING CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003 test-spec.md: no failure-mode matrix row (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-FM-MISSING CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004 test-spec.md: no failure-mode matrix row (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-FM-MISSING CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R005 test-spec.md: no failure-mode matrix row (advisory: readiness debt)
+spec-standard: specs/connector-content: READY-FM-MISSING CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011 test-spec.md: no failure-mode matrix row — fix: add the row's line to '## Failure modes' in test-spec.md ('pipelines-hook spec add-row' writes it); check: PIPELINES_READINESS_BLOCKING=1 pipelines-hook spec; see https://github.com/Knuckles-Team/pipelines/blob/main/reference/spec-standard.md#how-to-add-a-requirement
+spec-standard: specs/connector-content: READY-FM-MISSING CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012 test-spec.md: no failure-mode matrix row — fix: add the row's line to '## Failure modes' in test-spec.md ('pipelines-hook spec add-row' writes it); check: PIPELINES_READINESS_BLOCKING=1 pipelines-hook spec; see https://github.com/Knuckles-Team/pipelines/blob/main/reference/spec-standard.md#how-to-add-a-requirement
+ADV spec-standard: specs/connector-content: READY-ROW-TRIGGER CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001 requirements.md: no 'Trigger: When|While|If ...' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-OUTCOME CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001 requirements.md: no single-sentence 'Outcome: ...' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-REFUSES CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001 requirements.md: no 'Refuses: CODE_ONE, CODE_TWO.' or 'Refuses: none.' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-DEPENDS CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001 requirements.md: no 'Depends:' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-TRIGGER CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002 requirements.md: no 'Trigger: When|While|If ...' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-OUTCOME CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002 requirements.md: no single-sentence 'Outcome: ...' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-REFUSES CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002 requirements.md: no 'Refuses: CODE_ONE, CODE_TWO.' or 'Refuses: none.' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-DEPENDS CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002 requirements.md: no 'Depends:' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-TRIGGER CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003 requirements.md: no 'Trigger: When|While|If ...' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-OUTCOME CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003 requirements.md: no single-sentence 'Outcome: ...' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-REFUSES CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003 requirements.md: no 'Refuses: CODE_ONE, CODE_TWO.' or 'Refuses: none.' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-DEPENDS CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003 requirements.md: no 'Depends:' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-TRIGGER CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004 requirements.md: no 'Trigger: When|While|If ...' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-OUTCOME CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004 requirements.md: no single-sentence 'Outcome: ...' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-REFUSES CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004 requirements.md: no 'Refuses: CODE_ONE, CODE_TWO.' or 'Refuses: none.' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-DEPENDS CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R004 requirements.md: no 'Depends:' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-TRIGGER CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R005 requirements.md: no 'Trigger: When|While|If ...' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-OUTCOME CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R005 requirements.md: no single-sentence 'Outcome: ...' clause (advisory: readiness debt)
+ADV spec-standard: specs/connector-content: READY-ROW-REFUSES CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R005 requirements.md: no 'Refuses: CODE_ONE, CODE_TWO.' or 'Refuses: none.' clause (advisory: readiness debt)
+spec-standard: specs/connector-content: READY-ROW-OUTCOME CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011 requirements.md: Outcome holds more than one observable outcome
+spec-standard: specs/connector-content: READY-ROW-OUTCOME CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012 requirements.md: Outcome holds more than one observable outcome
+ADV spec-standard: specs/connector-content: 5 row(s) have no 'Depends:' line (CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R001, CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002, CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R003 and 2 more) (warning: error from 2027-01-01)
+spec-readiness: portainer-agent: 1 of 1 spec(s) non-conforming; debt 5 row(s) and 19 spec-level finding(s); 4 finding(s) on edited rows or items (blocking)
+spec-standard: FAIL: 12 finding(s)
+RAN spec-standard key=8a747a208f5c
+ingest-worker-policy: OK: no duplicate worker policy
+RAN ingest-worker-policy key=72b9b9690428
+plan-conformance: clean (1 plan(s) checked)
+RAN plan-conformance key=9543dd5440ca
+ADV contract-coverage: specs/connector-content: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R002 cites MEDULLA-CQ-CONN-R013.2 without a contract [advisory]
+ADV contract-coverage: specs/connector-content: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R005 cites SCION-CENTRALIZED-CAPABILITIES-R046 without a contract [advisory]
+contract-coverage: clean (3 contract(s) checked)
+RAN contract-coverage key=3772c07579ad
+spec decomposition: clean (1 spec(s) checked)
+portainer-agent: leaf rows {'SPECIFIED': 31, 'VERIFIED': 10}; 1 spec(s) computed
+portainer-agent: the spec-graph laws hold over 1 spec(s)
+spec-trailers: OK: 7 commit(s) checked
+
+Fast tests - only the tests the pushed diff affects (120 s cap).................................................................................Passed

@@ -1,0 +1,3 @@
+ok   CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011 test_config_reads_serve_closed_named_models
+ok   CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012 test_every_served_tool_matches_the_effect_table
+bindings: 2 checked, 0 failed
