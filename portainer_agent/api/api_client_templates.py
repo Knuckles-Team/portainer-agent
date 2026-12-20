@@ -25,6 +25,7 @@ class Api(BaseApiClient):
         """Get a specific custom template."""
         return self._get(f"custom_templates/{template_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_custom_template_from_string(
         self,
         title: str,
@@ -43,6 +44,7 @@ class Api(BaseApiClient):
         }
         return self._post("custom_templates/create/string", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_custom_template_from_repository(
         self,
         title: str,
@@ -61,10 +63,12 @@ class Api(BaseApiClient):
         }
         return self._post("custom_templates/create/repository", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_custom_template(self, template_id: int, **kwargs) -> dict:
         """Update a custom template."""
         return self._put(f"custom_templates/{template_id}", data=kwargs)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_custom_template(self, template_id: int) -> bool:
         """Delete a custom template."""
         return self._delete(f"custom_templates/{template_id}")
@@ -73,6 +77,7 @@ class Api(BaseApiClient):
         """Get custom template compose file content."""
         return self._get(f"custom_templates/{template_id}/file")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def git_fetch_custom_template(self, template_id: int) -> dict:
         """Fetch latest version of a custom template from Git."""
         return self._put(f"custom_templates/{template_id}/git_fetch")

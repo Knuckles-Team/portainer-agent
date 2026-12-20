@@ -23,6 +23,7 @@ def _sanitize_secrets(text: str) -> str:
         text = pattern.sub(r"\1<REDACTED>", text)
     return text
 
+
 _client = None
 
 

@@ -53,6 +53,11 @@ class Api(BaseApiClient):
             pass
         return kwargs
 
+    # Stack reads stay un-modeled (row R011): the upstream body can hold
+    # GitConfig Git credentials, and the access contract consumes
+    # GitConfig.URL, so no closed model can be built without dropping a
+    # field a consumer needs — these tools are declared destructive instead.
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_stacks(
         self,
         limit: int | None = None,
@@ -62,10 +67,14 @@ class Api(BaseApiClient):
         """List all stacks, optionally narrowed by query filters."""
         return self._list("stacks", limit=limit, offset=offset, **(filters or {}))
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_stack(self, stack_id: int) -> dict:
         """Get a specific stack."""
         return self._get(f"stacks/{stack_id}")
 
+    # The not-found path answers a soft error payload, so the response cannot
+    # be closed by one named model; the tool is declared destructive instead.
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_stack_by_name(self, name: str) -> dict:
         """Get a stack by name."""
         stacks = self.get_stacks()
@@ -79,6 +88,7 @@ class Api(BaseApiClient):
         """Get the compose file content for a stack."""
         return self._get(f"stacks/{stack_id}/file")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def export_all_stacks(self, target_dir: str) -> dict:
         """Export all stacks' compose definitions to a target directory."""
         import os
@@ -119,6 +129,7 @@ class Api(BaseApiClient):
             "target_directory": target_dir,
         }
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_standalone_stack_from_string(
         self, name: str, file_content: str, endpoint_id: int, **kwargs
     ) -> dict:
@@ -128,6 +139,7 @@ class Api(BaseApiClient):
             f"stacks/create/standalone/string?endpointId={endpoint_id}", data=data
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_standalone_stack_from_repository(
         self, name: str, repo_url: str, endpoint_id: int, **kwargs
     ) -> dict:
@@ -138,6 +150,7 @@ class Api(BaseApiClient):
             f"stacks/create/standalone/repository?endpointId={endpoint_id}", data=data
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_swarm_stack_from_string(
         self, name: str, file_content: str, swarm_id: str, endpoint_id: int, **kwargs
     ) -> dict:
@@ -152,6 +165,7 @@ class Api(BaseApiClient):
             f"stacks/create/swarm/string?endpointId={endpoint_id}", data=data
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_swarm_stack_from_repository(
         self, name: str, repo_url: str, swarm_id: str, endpoint_id: int, **kwargs
     ) -> dict:
@@ -162,6 +176,7 @@ class Api(BaseApiClient):
             f"stacks/create/swarm/repository?endpointId={endpoint_id}", data=data
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_kubernetes_stack_from_string(
         self, name: str, file_content: str, endpoint_id: int, **kwargs
     ) -> dict:
@@ -171,6 +186,7 @@ class Api(BaseApiClient):
             f"stacks/create/kubernetes/string?endpointId={endpoint_id}", data=data
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_kubernetes_stack_from_repository(
         self, name: str, repo_url: str, endpoint_id: int, **kwargs
     ) -> dict:
@@ -181,24 +197,29 @@ class Api(BaseApiClient):
             f"stacks/create/kubernetes/repository?endpointId={endpoint_id}", data=data
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_stack(self, stack_id: int, endpoint_id: int, **kwargs) -> dict:
         """Update a stack."""
         return self._put(f"stacks/{stack_id}?endpointId={endpoint_id}", data=kwargs)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_stack(self, stack_id: int, endpoint_id: int) -> bool:
         """Delete a stack."""
         return self._delete(f"stacks/{stack_id}", params={"endpointId": endpoint_id})
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def start_stack(self, stack_id: int, endpoint_id: int) -> dict:
         """Start a stopped stack."""
         return self._post(
             f"stacks/{stack_id}/start", params={"endpointId": endpoint_id}
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def stop_stack(self, stack_id: int, endpoint_id: int) -> dict:
         """Stop a running stack."""
         return self._post(f"stacks/{stack_id}/stop", params={"endpointId": endpoint_id})
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def migrate_stack(
         self, stack_id: int, endpoint_id: int, target_endpoint_id: int, **kwargs
     ) -> dict:
@@ -208,6 +229,7 @@ class Api(BaseApiClient):
             f"stacks/{stack_id}/migrate?endpointId={endpoint_id}", data=data
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_stack_git(self, stack_id: int, endpoint_id: int, **kwargs) -> dict:
         """Update a stack's Git settings (auto-attaches configured git auth)."""
         if "env" in kwargs and "Env" not in kwargs:
@@ -217,6 +239,7 @@ class Api(BaseApiClient):
         kwargs = self._inject_git_auth(kwargs)
         return self._put(f"stacks/{stack_id}/git?endpointId={endpoint_id}", data=kwargs)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def redeploy_stack_git(self, stack_id: int, endpoint_id: int, **kwargs) -> dict:
         """Redeploy a stack from its Git config.
 
@@ -234,6 +257,7 @@ class Api(BaseApiClient):
             f"stacks/{stack_id}/git/redeploy?endpointId={endpoint_id}", data=kwargs
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def associate_stack(self, stack_id: int, endpoint_id: int, **kwargs) -> dict:
         """Associate an orphaned stack."""
         return self._put(

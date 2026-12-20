@@ -2,6 +2,7 @@
 from typing import Any
 
 from portainer_agent.api.api_client_base import BaseApiClient
+from portainer_agent.api.api_models import RegistryView, project_registries
 
 
 def _entitled(namespace: str, names: list[str]) -> list[str]:
@@ -44,6 +45,7 @@ class Api(BaseApiClient):
             )
         return endpoint
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_endpoint(
         self, name: str, endpoint_type: int, url: str = "", **kwargs
     ) -> dict:
@@ -56,22 +58,27 @@ class Api(BaseApiClient):
         }
         return self._post("endpoints", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_endpoint(self, endpoint_id: int, **kwargs) -> dict:
         """Update an environment."""
         return self._put(f"endpoints/{endpoint_id}", data=kwargs)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_endpoints(self, endpoint_ids: list[int]) -> bool:
         """Delete multiple environments."""
         return self._post("endpoints/delete", data={"endpoints": endpoint_ids})
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_endpoint(self, endpoint_id: int) -> bool:
         """Delete a single environment."""
         return self._delete(f"endpoints/{endpoint_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def snapshot_endpoint(self, endpoint_id: int) -> bool:
         """Take a snapshot of a specific environment."""
         return self._post(f"endpoints/{endpoint_id}/snapshot")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def snapshot_all_endpoints(self) -> bool:
         """Take a snapshot of all environments."""
         return self._post("endpoints/snapshot")
@@ -80,18 +87,21 @@ class Api(BaseApiClient):
         """Get environment settings."""
         return self._get(f"endpoints/{endpoint_id}/settings")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_endpoint_settings(self, endpoint_id: int, **kwargs) -> dict:
         """Update environment settings."""
         return self._put(f"endpoints/{endpoint_id}/settings", data=kwargs)
 
-    def get_endpoint_registries(self, endpoint_id: int) -> Any:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_endpoint_registries(self, endpoint_id: int) -> list[RegistryView]:
         """List registries for an environment."""
-        return self._get(f"endpoints/{endpoint_id}/registries")
+        return project_registries(self._get(f"endpoints/{endpoint_id}/registries"))
 
     def get_endpoint_relations(self) -> Any:
         """Get environment relations."""
         return self._get("endpoints/relations")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def remove_endpoint_association(self, endpoint_id: int) -> bool:
         """Remove edge environment association."""
         return self._put(f"endpoints/{endpoint_id}/association")
@@ -104,23 +114,28 @@ class Api(BaseApiClient):
         """Get a specific endpoint group."""
         return self._get(f"endpoint_groups/{group_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_endpoint_group(self, name: str, description: str = "", **kwargs) -> dict:
         """Create an endpoint group."""
         data = {"Name": name, "Description": description, **kwargs}
         return self._post("endpoint_groups", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_endpoint_group(self, group_id: int, **kwargs) -> dict:
         """Update an endpoint group."""
         return self._put(f"endpoint_groups/{group_id}", data=kwargs)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_endpoint_group(self, group_id: int) -> bool:
         """Delete an endpoint group."""
         return self._delete(f"endpoint_groups/{group_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def add_endpoint_to_group(self, group_id: int, endpoint_id: int) -> bool:
         """Add an environment to a group."""
         return self._put(f"endpoint_groups/{group_id}/endpoints/{endpoint_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def remove_endpoint_from_group(self, group_id: int, endpoint_id: int) -> bool:
         """Remove an environment from a group."""
         return self._delete(f"endpoint_groups/{group_id}/endpoints/{endpoint_id}")

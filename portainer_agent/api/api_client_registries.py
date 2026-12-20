@@ -1,18 +1,27 @@
 #!/usr/bin/env python
-from typing import Any
 
 from portainer_agent.api.api_client_base import BaseApiClient
+from portainer_agent.api.api_models import (
+    RegistryConfigureView,
+    RegistryView,
+    project_registries,
+    project_registry,
+    project_registry_configure,
+)
 
 
 class Api(BaseApiClient):
-    def get_registries(self) -> Any:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_registries(self) -> list[RegistryView]:
         """List all Docker registries."""
-        return self._get("registries")
+        return project_registries(self._get("registries"))
 
-    def get_registry(self, registry_id: int) -> dict:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_registry(self, registry_id: int) -> RegistryView:
         """Get a specific registry."""
-        return self._get(f"registries/{registry_id}")
+        return project_registry(self._get(f"registries/{registry_id}"))
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_registry(
         self, name: str, registry_type: int, url: str, **kwargs
     ) -> dict:
@@ -20,17 +29,21 @@ class Api(BaseApiClient):
         data = {"Name": name, "Type": registry_type, "URL": url, **kwargs}
         return self._post("registries", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_registry(self, registry_id: int, **kwargs) -> dict:
         """Update a registry."""
         return self._put(f"registries/{registry_id}", data=kwargs)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_registry(self, registry_id: int) -> bool:
         """Delete a registry."""
         return self._delete(f"registries/{registry_id}")
 
-    def configure_registry(self, registry_id: int, **kwargs) -> dict:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011, CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
+    def configure_registry(self, registry_id: int, **kwargs) -> RegistryConfigureView:
         """Configure registry access for an environment."""
-        return self._post(f"registries/{registry_id}/configure", data=kwargs)
+        self._post(f"registries/{registry_id}/configure", data=kwargs)
+        return project_registry_configure()
 
     def ping_registry(self) -> dict:
         """Test registry connectivity."""

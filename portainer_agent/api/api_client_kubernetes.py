@@ -2,12 +2,26 @@
 from typing import Any
 
 from portainer_agent.api.api_client_base import BaseApiClient
+from portainer_agent.api.api_models import (
+    KubernetesApplicationView,
+    KubernetesConfigMapCountView,
+    KubernetesConfigMapView,
+    KubernetesConfigView,
+    KubernetesSecretMapView,
+    project_applications,
+    project_configmap_count,
+    project_configmaps,
+    project_kubernetes_config,
+    project_secrets,
+)
 
 
 class Api(BaseApiClient):
-    def get_kubernetes_config(self) -> dict:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_kubernetes_config(self) -> KubernetesConfigView:
         """Get Kubernetes global configuration."""
-        return self._get("kubernetes/config")
+        body = self._get("kubernetes/config")
+        return project_kubernetes_config(body)
 
     def get_kubernetes_dashboard(self, environment_id: int) -> dict:
         """Get Kubernetes dashboard data."""
@@ -21,6 +35,7 @@ class Api(BaseApiClient):
         """Get a specific Kubernetes namespace."""
         return self._get(f"kubernetes/{environment_id}/namespaces/{namespace}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_kubernetes_namespace(
         self, environment_id: int, namespace: str, **kwargs
     ) -> dict:
@@ -29,6 +44,7 @@ class Api(BaseApiClient):
             f"kubernetes/{environment_id}/namespaces/{namespace}", data=kwargs
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_kubernetes_namespace(
         self, environment_id: int, namespace: str, **kwargs
     ) -> dict:
@@ -37,6 +53,7 @@ class Api(BaseApiClient):
             f"kubernetes/{environment_id}/namespaces/{namespace}", data=kwargs
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_kubernetes_namespace(self, environment_id: int, namespace: str) -> bool:
         """Delete a Kubernetes namespace."""
         return self._delete(f"kubernetes/{environment_id}/namespaces/{namespace}")
@@ -45,9 +62,13 @@ class Api(BaseApiClient):
         """Get namespace count."""
         return self._get(f"kubernetes/{environment_id}/namespaces/count")
 
-    def get_kubernetes_applications(self, environment_id: int, **filters) -> Any:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_kubernetes_applications(
+        self, environment_id: int, **filters
+    ) -> list[KubernetesApplicationView]:
         """List Kubernetes applications (deployments, statefulsets, daemonsets)."""
-        return self._list(f"kubernetes/{environment_id}/applications", **filters)
+        body = self._list(f"kubernetes/{environment_id}/applications", **filters)
+        return project_applications(body)
 
     def get_kubernetes_application_count(self, environment_id: int) -> dict:
         """Get application count."""
@@ -61,6 +82,7 @@ class Api(BaseApiClient):
         """Get service count."""
         return self._get(f"kubernetes/{environment_id}/services/count")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_kubernetes_services(
         self, environment_id: int, payload: list[dict]
     ) -> bool:
@@ -81,23 +103,37 @@ class Api(BaseApiClient):
         """Get ingress count."""
         return self._get(f"kubernetes/{environment_id}/ingresses/count")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_kubernetes_ingresses(
         self, environment_id: int, payload: list[dict]
     ) -> bool:
         """Delete Kubernetes ingresses."""
         return self._post(f"kubernetes/{environment_id}/ingresses/delete", data=payload)
 
-    def get_kubernetes_configmaps(self, environment_id: int, **filters) -> Any:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_kubernetes_configmaps(
+        self, environment_id: int, **filters
+    ) -> list[KubernetesConfigMapView]:
         """List Kubernetes configmaps."""
-        return self._list(f"kubernetes/{environment_id}/configmaps", **filters)
+        body = self._list(f"kubernetes/{environment_id}/configmaps", **filters)
+        return project_configmaps(body)
 
-    def get_kubernetes_configmap_count(self, environment_id: int) -> dict:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_kubernetes_configmap_count(
+        self, environment_id: int
+    ) -> KubernetesConfigMapCountView:
         """Get configmap count."""
-        return self._get(f"kubernetes/{environment_id}/configmaps/count")
+        return project_configmap_count(
+            self._get(f"kubernetes/{environment_id}/configmaps/count")
+        )
 
-    def get_kubernetes_secrets(self, environment_id: int, **filters) -> Any:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_kubernetes_secrets(
+        self, environment_id: int, **filters
+    ) -> list[KubernetesSecretMapView]:
         """List Kubernetes secrets."""
-        return self._list(f"kubernetes/{environment_id}/secrets", **filters)
+        body = self._list(f"kubernetes/{environment_id}/secrets", **filters)
+        return project_secrets(body)
 
     def get_kubernetes_secret_count(self, environment_id: int) -> dict:
         """Get secret count."""
@@ -111,6 +147,7 @@ class Api(BaseApiClient):
         """Get volume count."""
         return self._get(f"kubernetes/{environment_id}/volumes/count")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_kubernetes_volume(
         self, environment_id: int, namespace: str, volume: str
     ) -> bool:
@@ -139,6 +176,7 @@ class Api(BaseApiClient):
         """Get max resource limits for the cluster."""
         return self._get(f"kubernetes/{environment_id}/max_resource_limits")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def drain_kubernetes_node(self, environment_id: int, node_name: str) -> bool:
         """Drain a Kubernetes node."""
         return self._post(f"kubernetes/{environment_id}/nodes/{node_name}/drain")
@@ -179,6 +217,7 @@ class Api(BaseApiClient):
         """List Kubernetes cluster role bindings."""
         return self._get(f"kubernetes/{environment_id}/cluster_role_bindings")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_kubernetes_service_accounts(self, environment_id: int) -> Any:
         """List Kubernetes service accounts."""
         return self._get(f"kubernetes/{environment_id}/service_accounts")
@@ -195,11 +234,13 @@ class Api(BaseApiClient):
         """List Helm releases for an environment."""
         return self._get(f"endpoints/{endpoint_id}/kubernetes/helm")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def install_helm_chart(self, endpoint_id: int, chart_name: str, **kwargs) -> dict:
         """Install a Helm chart."""
         data = {"ChartName": chart_name, **kwargs}
         return self._post(f"endpoints/{endpoint_id}/kubernetes/helm", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_helm_release(self, endpoint_id: int, release_name: str) -> bool:
         """Delete a Helm release."""
         return self._delete(f"endpoints/{endpoint_id}/kubernetes/helm/{release_name}")
@@ -210,6 +251,7 @@ class Api(BaseApiClient):
             f"endpoints/{endpoint_id}/kubernetes/helm/{release_name}/history"
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def rollback_helm_release(
         self, endpoint_id: int, release_name: str, revision: int
     ) -> dict:

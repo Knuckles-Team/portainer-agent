@@ -2,6 +2,12 @@
 from typing import Any
 
 from portainer_agent.api.api_client_base import BaseApiClient
+from portainer_agent.api.api_models import (
+    SettingsView,
+    WebhookView,
+    project_settings,
+    project_webhooks,
+)
 
 
 class Api(BaseApiClient):
@@ -25,14 +31,17 @@ class Api(BaseApiClient):
         """Get system nodes."""
         return self._get("system/nodes")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def upgrade_system(self) -> dict:
         """Trigger a system upgrade."""
         return self._post("system/upgrade")
 
-    def get_settings(self) -> dict:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_settings(self) -> SettingsView:
         """Get Portainer settings."""
-        return self._get("settings")
+        return project_settings(self._get("settings"))
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_settings(self, settings: dict[str, Any]) -> dict:
         """Update Portainer settings with the given settings object."""
         return self._put("settings", data=settings)
@@ -45,6 +54,7 @@ class Api(BaseApiClient):
         """Get SSL settings."""
         return self._get("ssl")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_ssl_settings(
         self,
         cert: str | None = None,
@@ -59,12 +69,14 @@ class Api(BaseApiClient):
         }
         return self._put("ssl", data={k: v for k, v in body.items() if v is not None})
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def backup(self, password: str = "") -> Any:
         """Create a backup of Portainer data."""
         resp = self.session.post(self._url("backup"), json={"Password": password})
         resp.raise_for_status()
         return resp.content
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def restore(self, file_content: bytes, password: str = "") -> bool:
         """Restore Portainer data from a backup."""
         resp = self.session.post(
@@ -78,14 +90,17 @@ class Api(BaseApiClient):
         """List all tags."""
         return self._get("tags")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_tag(self, name: str) -> dict:
         """Create a tag."""
         return self._post("tags", data={"Name": name})
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_tag(self, tag_id: int) -> bool:
         """Delete a tag."""
         return self._delete(f"tags/{tag_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def check_ldap(self, settings: dict[str, Any]) -> dict:
         """Check LDAP connectivity with the given LDAP settings object."""
         return self._post("ldap/check", data=settings)
@@ -101,10 +116,12 @@ class Api(BaseApiClient):
             "API (POST /api/backup) or the Portainer settings page, not a tool result"
         )
 
-    def get_webhooks(self) -> Any:
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_webhooks(self) -> list[WebhookView]:
         """List all webhooks."""
-        return self._get("webhooks")
+        return project_webhooks(self._get("webhooks"))
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_webhook(
         self, resource_id: str, endpoint_id: int, webhook_type: int = 1, **kwargs
     ) -> dict:
@@ -117,14 +134,17 @@ class Api(BaseApiClient):
         }
         return self._post("webhooks", data=data)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_webhook(self, webhook_id: int, **kwargs) -> dict:
         """Update a webhook."""
         return self._put(f"webhooks/{webhook_id}", data=kwargs)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_webhook(self, webhook_id: int) -> bool:
         """Delete a webhook."""
         return self._delete(f"webhooks/{webhook_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def preview_git_file(
         self, repo_url: str, file_path: str = "docker-compose.yml", **kwargs
     ) -> dict:
