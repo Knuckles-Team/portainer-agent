@@ -225,6 +225,16 @@ None. The rows depend only on the published `scion-sdk` package, which the conne
 - State. None.
 - Environment. None. The pin is package metadata, not environment code.
 
+### Design answers
+
+- Owner: this repository; every row names its files inside `portainer_agent` and `tests`, and the served surface is built by the SDK connector flow.
+- Cohesion: the served effect mechanism is one module (`portainer_agent/tool_effects.py`: the effect table, the import-time declaration pass and the post-registration annotation pass) and the closed output models are one module (`portainer_agent/api/api_models.py`); each projection sits with the Api method that returns it.
+- Dependency direction: the connector imports only public `scion_sdk` modules (the destructive-declaration helper, the tool-surface registry and the connector build flow); no import points into an SDK private module.
+- Interface depth: None. The mechanism reuses the SDK declaration helper and the SDK registration flow; it adds no new public interface beyond the served tools themselves.
+- Special cases: a value-bearing read whose response can hold a secret is declared destructive instead of modeled; a secret-only response (the auth session token) is never modeled; the kubeconfig projection parses a JSON or YAML document and refuses any body it cannot close.
+- State: None. The connector keeps no store; the effect table is module-level data and every model is a pure projection.
+- Environment: None. The connector holds no environment code of its own; its configuration rides the SDK governed client.
+
 ## Phase 2: Task approach
 
 `tasks.md` holds one task per row, producer first. Rows that depend on none run in parallel. A task is checked when its `Spec:` trailer is on the default branch.
@@ -248,4 +258,8 @@ None. The constitution check passed.
 
 ## Cross-repo seams
 
-None. The rows depend only on the published `scion-sdk` package, which the connector imports.
+- The surface aggregator read: pipelines `PIPE-GATES-R014.17` provides the declaration reader that follows the package aggregator, and portainer-agent `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R010` consumes it (`contracts/surface-aggregator-read.md`).
+- The workload-inventory-link key: scion-sdk `SCION-SOURCE-INGEST-R926.7` provides the contract and its key normalizer, and portainer-agent `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R008` consumes it (`contracts/workload-inventory-link.md`).
+- The workload-identity-link key: scion-sdk `SCION-SOURCE-INGEST-R926.18` provides the contract and its key normalizer, and portainer-agent `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R009` consumes it (`contracts/workload-identity-link.md`).
+
+The rows otherwise depend only on the published `scion-sdk` package, which the connector imports.
