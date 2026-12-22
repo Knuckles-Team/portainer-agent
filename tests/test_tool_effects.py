@@ -366,7 +366,6 @@ def test_config_reads_serve_closed_named_models():
     # A run-time-minted secret-like field of a fake upstream body never
     # leaves the connector: the Api method returns the allowlist pick.
     minted = secrets.token_hex(16)
-    login = ":".join(("user", minted))
 
     # The settings projection drops AgentSecret and every nested block.
     settings_body = {
@@ -526,6 +525,7 @@ def test_every_served_tool_matches_the_effect_table():
 
 def _reads(minted: str) -> dict[str, tuple[dict[str, Any], Any]]:
     """Tool name to its arguments and a documented upstream body with a secret."""
+    login = ":".join(("user", minted))
     registry = {
         "Id": 1,
         "Name": "main",
