@@ -23,15 +23,21 @@ from __future__ import annotations
 
 import asyncio
 import importlib.util
+import json
 import re
 import secrets
 import sys
 from pathlib import Path
 from typing import Any
+from unittest.mock import MagicMock, patch
+from urllib.parse import urlunsplit
 
 import pytest
+from fastmcp import Client
+from mcp.shared.exceptions import MCPError
 from scion_sdk.connector import build_server
 from scion_sdk.mcp.destructive import is_declared_destructive
+from scion_sdk.mcp.tool_surface import registered_tools
 
 import portainer_agent.tool_effects as tool_effects
 from portainer_agent.api import api_models
@@ -56,9 +62,24 @@ EXPECTED_MODEL_FIELDS: dict[str, tuple[str, ...]] = {
         "clusters",
         "contexts",
     ),
-    "KubernetesConfigMapView": ("Name", "Namespace", "UID", "CreationDate", "IsUsed"),
-    "KubernetesSecretMapView": ("Name", "Namespace", "UID", "CreationDate", "IsUsed"),
-    "KubernetesConfigMapCountView": ("count",),
+    "KubernetesConfigMapView": (
+        "Name",
+        "Namespace",
+        "UID",
+        "CreationDate",
+        "IsUsed",
+        "ConfigurationOwner",
+    ),
+    "KubernetesSecretMapView": (
+        "Name",
+        "Namespace",
+        "UID",
+        "CreationDate",
+        "IsUsed",
+        "ConfigurationOwner",
+        "SecretType",
+    ),
+    "KubernetesConfigMapCountView": ("environment_id", "count"),
     "KubernetesApplicationView": (
         "Id",
         "Name",
@@ -98,6 +119,7 @@ EXPECTED_MODEL_FIELDS: dict[str, tuple[str, ...]] = {
         "ForceSecureCookies",
         "IsDockerDesktopExtension",
         "TrustOnFirstConnect",
+        "AuthenticationMethod",
         "EdgeAgentCheckinInterval",
         "EdgePortainerUrl",
         "HelmRepositoryURL",
@@ -108,7 +130,76 @@ EXPECTED_MODEL_FIELDS: dict[str, tuple[str, ...]] = {
         "TemplatesURL",
         "UserSessionTimeout",
     ),
-    "RegistryView": ("Id", "Name", "Type", "URL", "BaseURL"),
+    "RegistryView": (
+        "Id",
+        "Name",
+        "Type",
+        "URL",
+        "BaseURL",
+        "Authentication",
+        "Username",
+    ),
+    "SnapshotView": (
+        "Time",
+        "DockerVersion",
+        "Swarm",
+        "IsPodman",
+        "NodeCount",
+        "TotalCPU",
+        "TotalMemory",
+        "ContainerCount",
+        "RunningContainerCount",
+        "StoppedContainerCount",
+        "HealthyContainerCount",
+        "UnhealthyContainerCount",
+        "ImageCount",
+        "VolumeCount",
+        "ServiceCount",
+        "StackCount",
+    ),
+    "EndpointView": (
+        "Id",
+        "Name",
+        "Type",
+        "URL",
+        "PublicURL",
+        "Status",
+        "GroupId",
+        "TagIds",
+        "ContainerEngine",
+        "ComposeSyntaxMaxVersion",
+        "EdgeID",
+        "EdgeCheckinInterval",
+        "LastCheckInDate",
+        "Heartbeat",
+        "UserTrusted",
+        "Snapshots",
+    ),
+    "ApiTokenView": (
+        "id",
+        "userId",
+        "description",
+        "prefix",
+        "dateCreated",
+        "lastUsed",
+    ),
+    "GitSourceView": ("URL", "ReferenceName", "ConfigFilePath", "ConfigHash"),
+    "StackView": (
+        "Id",
+        "Name",
+        "Type",
+        "Status",
+        "EndpointId",
+        "SwarmId",
+        "Namespace",
+        "EntryPoint",
+        "CreatedBy",
+        "CreationDate",
+        "UpdatedBy",
+        "UpdateDate",
+        "GitConfig",
+        "Env",
+    ),
     "WebhookView": ("Id", "EndpointId", "RegistryId", "ResourceId", "Type"),
 }
 
@@ -117,24 +208,31 @@ EXPECTED_MODEL_FIELDS: dict[str, tuple[str, ...]] = {
 # is declared destructive, never assumed clean).
 EXPECTED_VALUE_BEARING = frozenset(
     {
-        "portainer_authenticate",
-        "portainer_validate_oauth",
-        "portainer_get_kubernetes_config",
-        "portainer_get_kubernetes_configmaps",
-        "portainer_get_kubernetes_secrets",
-        "portainer_get_kubernetes_applications",
-        "portainer_get_kubernetes_service_accounts",
-        "portainer_get_settings",
-        "portainer_get_user_git_credential",
-        "portainer_get_user_git_credentials",
         "portainer_associate_stack",
-        "portainer_get_stacks",
+        "portainer_authenticate",
+        "portainer_describe_kubernetes_resource",
+        "portainer_get_custom_template",
+        "portainer_get_custom_template_file",
+        "portainer_get_custom_templates",
+        "portainer_get_edge_job_file",
+        "portainer_get_edge_stack_file",
+        "portainer_get_kubernetes_service_accounts",
         "portainer_get_stack",
         "portainer_get_stack_by_name",
-        "portainer_get_registries",
-        "portainer_get_registry",
-        "portainer_get_endpoint_registries",
-        "portainer_get_webhooks",
+        "portainer_get_stack_file",
+        "portainer_inspect_container",
+        "portainer_inspect_service",
+        "portainer_list_services",
+        "portainer_validate_oauth",
+    }
+)
+
+# The hand-written tools with no Api method to declare, hardcoded (row R012).
+EXPECTED_HAND_WRITTEN_WRITES = frozenset(
+    {
+        "portainer_ingest_containers",
+        "portainer_ingest_environments",
+        "portainer_system_raw_request",
     }
 )
 
@@ -170,6 +268,8 @@ EXPECTED_LOCAL_SIDE_EFFECT_READS = frozenset(
 )
 
 BANNED_FIELD_WORDS = ("secret", "token", "password", "key", "credential")
+# SecretType is the kind of a Kubernetes secret, never its content.
+NOT_A_SECRET = frozenset({"KubernetesSecretMapView.SecretType"})
 
 
 def _served_tools() -> dict[str, Any]:
@@ -230,6 +330,8 @@ def test_config_reads_serve_closed_named_models():
         model = getattr(api_models, model_name)
         for field in model.__annotations__:
             lowered = field.casefold()
+            if f"{model_name}.{field}" in NOT_A_SECRET:
+                continue
             for banned in BANNED_FIELD_WORDS:
                 assert banned not in lowered, f"{model_name}.{field} is secret-named"
 
@@ -247,9 +349,9 @@ def test_config_reads_serve_closed_named_models():
         if tool_name in tool_effects.LIST_MODELS:
             assert schema.get("type") == "object"
             assert schema.get("additionalProperties") is False
-            assert schema.get("x-fastmcp-wrap-result") is True
-            assert schema.get("required") == ["result"]
-            items = schema["properties"]["result"]["items"]
+            assert schema.get("required") == ["items", "count"]
+            (array,) = schema["properties"]["items"]["allOf"]
+            items = array["items"]
             assert items.get("type") == "object"
             assert items.get("additionalProperties") is False
             assert set(items.get("properties") or {}) == set(model.__annotations__)
@@ -309,6 +411,9 @@ def test_config_reads_serve_closed_named_models():
     reply = _stubbed(KubernetesApi, _get=kubeconfig).get_kubernetes_config()
     assert tuple(reply) == EXPECTED_MODEL_FIELDS["KubernetesConfigView"]
     assert not _contains_value(reply, minted), "a minted credential left the connector"
+    assert reply["contexts"] == [
+        {"name": "prod", "cluster": "prod", "user": "prod", "namespace": "default"}
+    ]
 
     # A Git credential projection drops the upstream password.
     git_credential_body = {
@@ -384,8 +489,10 @@ def test_every_served_tool_matches_the_effect_table():
     assert tool_effects.VALUE_BEARING == EXPECTED_VALUE_BEARING
     assert tool_effects.WRITE_VERB_READS == EXPECTED_WRITE_VERB_READS
     assert tool_effects.LOCAL_SIDE_EFFECT_READS == EXPECTED_LOCAL_SIDE_EFFECT_READS
+    assert tool_effects.HAND_WRITTEN_WRITES == EXPECTED_HAND_WRITTEN_WRITES
     declared_reads = (
         EXPECTED_VALUE_BEARING
+        | EXPECTED_HAND_WRITTEN_WRITES
         | EXPECTED_WRITE_VERB_READS
         | EXPECTED_LOCAL_SIDE_EFFECT_READS
     )
@@ -398,7 +505,7 @@ def test_every_served_tool_matches_the_effect_table():
     # (the gate's own resolution), at every definition of the method.
     functions = tool_effects._api_method_functions()
     for tool_name, effect in sorted(effects.items()):
-        if effect != tool_effects.WRITE:
+        if effect != tool_effects.WRITE or tool_name in EXPECTED_HAND_WRITTEN_WRITES:
             continue
         method = tool_effects.resolve_api_method(tool_name)
         owners = functions[method]
@@ -414,3 +521,172 @@ def test_every_served_tool_matches_the_effect_table():
             pattern.search(path.read_text())
             for path in sorted(API_DIR.glob("api_client_*.py"))
         ), f"{tool_name}: Api method {method} has no # Row: comment above it"
+
+
+def _reads(minted: str) -> dict[str, tuple[dict[str, Any], Any]]:
+    """Tool name to its arguments and a documented upstream body with a secret."""
+    login = ":".join(("user", minted))
+    registry = {
+        "Id": 1,
+        "Name": "main",
+        "Type": 3,
+        "URL": "registry.example.test",
+        "BaseURL": "",
+        "Authentication": True,
+        "Username": "puller",
+        "Password": minted,
+        "AccessToken": minted,
+    }
+    git = {"id": 3, "name": "origin", "username": "deploy", "password": minted}
+    config_map = {"Name": "app", "Namespace": "web", "Data": {"a": minted}}
+    endpoint = {
+        "Id": 1,
+        "Name": "prod",
+        "Type": 1,
+        "TagIds": None,
+        "EdgeKey": minted,
+        "AzureCredentials": {"AuthenticationKey": minted},
+        "TLSConfig": {"TLSKey": minted},
+        "Snapshots": [{"Time": 5, "DockerSnapshotRaw": {"Containers": [minted]}}],
+    }
+    stack = {
+        "Id": 4,
+        "Name": "web",
+        "GitConfig": {
+            "URL": urlunsplit(
+                (
+                    "https",
+                    "@".join((login, "git.example.test")),
+                    "/team/web.git",
+                    "",
+                    "",
+                )
+            ),
+            "Authentication": {"Password": minted},
+        },
+        "Env": [{"name": "APP_ID", "value": "web-app"}, {"name": "A", "value": minted}],
+    }
+    token = {"id": 1, "userId": 2, "prefix": "ptr_abc", "digest": minted}
+    return {
+        "portainer_get_kubernetes_config": ({}, {"kind": "Config", "users": [minted]}),
+        "portainer_get_kubernetes_configmaps": ({"environment_id": 1}, [config_map]),
+        "portainer_get_kubernetes_secrets": ({"environment_id": 1}, [config_map]),
+        "portainer_get_kubernetes_configmap_count": ({"environment_id": 1}, 7),
+        "portainer_get_kubernetes_applications": (
+            {"environment_id": 1},
+            [{"Name": "web", "Environment": [minted]}],
+        ),
+        "portainer_get_settings": ({}, {"AuthenticationMethod": 1, "x": minted}),
+        "portainer_get_user_git_credentials": ({"user_id": 1}, [git]),
+        "portainer_get_user_git_credential": ({"user_id": 1, "credential_id": 3}, git),
+        "portainer_get_registries": ({}, [registry]),
+        "portainer_get_registry": ({"registry_id": 1}, registry),
+        "portainer_get_endpoint_registries": ({"endpoint_id": 1}, [registry]),
+        "portainer_get_webhooks": ({}, [{"Id": 1, "Type": 1, "Token": minted}]),
+        "portainer_get_user_tokens": ({"user_id": 2}, [token]),
+        "portainer_get_endpoints": ({}, [endpoint]),
+        "portainer_get_endpoint": ({"endpoint_id": 1}, endpoint),
+        "portainer_get_stacks": ({}, [stack]),
+    }
+
+
+async def _call(tool: str, arguments: dict[str, Any], session: Any) -> Any:
+    """Call one served tool with the HTTP session of the client replaced."""
+    server = build_server("portainer_agent", command_args=[])[1]
+    with (
+        patch("portainer_agent.auth._client", None),
+        patch(
+            "portainer_agent.api.api_client_base.requests.Session",
+            return_value=session,
+        ),
+    ):
+        async with Client(server) as client:
+            return await client.call_tool(tool, arguments)
+
+
+def _session(body: Any) -> MagicMock:
+    session = MagicMock()
+    session.headers = {}
+    for verb in ("get", "request"):
+        reply = getattr(session, verb).return_value
+        reply.status_code = 200
+        reply.json.return_value = body
+        reply.headers = {"Content-Type": "application/json"}
+        reply.content = json.dumps(body).encode()
+    return session
+
+
+# spec: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+@pytest.mark.parametrize("tool", sorted(_reads("")))
+def test_a_read_replies_without_the_secrets_of_its_upstream_body(tool, monkeypatch):
+    """The real served reply holds real content and none of the planted secrets."""
+    monkeypatch.setenv("PORTAINER_URL", "https://portainer.example.test")
+    monkeypatch.setenv("PORTAINER_TOKEN", secrets.token_hex(8))
+    minted = secrets.token_hex(16)
+    arguments, body = _reads(minted)[tool]
+    session = _session(body)
+    result = asyncio.run(_call(tool, arguments, session))
+    assert session.request.call_count + session.get.call_count == 1
+    reply = json.loads(result.content[0].text)
+    assert reply, reply
+    assert not isinstance(reply, dict) or reply.get("count") != 0, reply
+    assert minted not in result.content[0].text
+    assert minted not in str(result.structured_content)
+
+
+# spec: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+def test_an_empty_upstream_array_is_an_empty_page():
+    """The upstream server answers null for an empty array."""
+    assert api_models.project_registries(None) == {"items": [], "count": 0}
+    with pytest.raises(ValueError):
+        api_models.project_registries({"message": "not an array"})
+
+
+# spec: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
+def test_every_destructive_tool_asks_before_any_request(monkeypatch):
+    """No served write reaches the server without a confirmation."""
+    monkeypatch.setenv("PORTAINER_URL", "https://portainer.example.test")
+    monkeypatch.setenv("PORTAINER_TOKEN", secrets.token_hex(8))
+    served = _served_tools()
+    for name, effect in sorted(tool_effects.EFFECTS.items()):
+        if effect == tool_effects.WRITE:
+            assert "confirm" in served[name].parameters["properties"], name
+    calls = {
+        "portainer_system_raw_request": {
+            "http_method": "DELETE",
+            "api_path": "stacks/1",
+        },
+        "portainer_ingest_environments": {},
+        "portainer_ingest_containers": {"environment_id": 1},
+        "portainer_get_stack_file": {"stack_id": 1},
+    }
+    for name, arguments in calls.items():
+        session = _session([])
+        with pytest.raises(MCPError, match="approval_required"):
+            asyncio.run(_call(name, arguments, session))
+        assert session.get.call_count == session.request.call_count == 0, name
+
+
+# spec: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
+def test_hand_written_writes_carry_the_declaration():
+    """A gate can read the declaration on the served function itself."""
+    server = build_server("portainer_agent", command_args=[])[1]
+    functions = {name: tool.fn for name, tool in registered_tools(server).items()}
+    for name in EXPECTED_HAND_WRITTEN_WRITES:
+        assert is_declared_destructive(functions[name]), name
+
+
+# spec: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+def test_every_data_resource_has_an_ontology_class():
+    """A resource without a class would make the connector pack unbuildable."""
+
+    async def read():
+        server = build_server("portainer_agent", command_args=[])[1]
+        async with Client(server) as client:
+            return await client.read_resource("connector://resources")
+
+    document = json.loads(asyncio.run(read())[0].text)
+    unmapped = [
+        item["name"] for item in document["descriptors"] if not item["ontology_class"]
+    ]
+    assert unmapped == []

@@ -4,7 +4,6 @@ from typing import Any
 from portainer_agent.api.api_client_base import BaseApiClient
 from portainer_agent.api.api_models import (
     SettingsView,
-    WebhookView,
     project_settings,
     project_webhooks,
 )
@@ -117,7 +116,7 @@ class Api(BaseApiClient):
         )
 
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
-    def get_webhooks(self) -> list[WebhookView]:
+    def get_webhooks(self) -> dict[str, Any]:
         """List all webhooks."""
         return project_webhooks(self._get("webhooks"))
 

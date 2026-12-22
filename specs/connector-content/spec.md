@@ -70,6 +70,12 @@ The fleet operator and the engine rely on this behaviour of `portainer-agent`: S
 | FR-003 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-040 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012` | [plan.md](plan.md) | T-041 | [test-spec.md](test-spec.md) |
 
+## Overlap check
+
+- `container-manager-mcp` drives a Docker, Podman or Kubernetes engine directly. It has no Portainer users, registries, edge groups, stacks or access rules.
+- `systems-manager` manages the hosts below the containers.
+- Neither can carry these operations: they belong to the Portainer server and its own access model, so this connector stays separate.
+
 ## Cross-connector use cases
 
 The Portainer environment record joins the host inventories other fleet connectors serve through the shared host key of the workload-inventory link. Each competency question joins it with the classes of at least two other fleet connectors.
