@@ -177,9 +177,15 @@ class BaseApiClient:
         return self._decode(envelope["data"])
 
     def _delete(
-        self, endpoint: str, params: dict | None = None, timeout: int | None = None
+        self,
+        endpoint: str,
+        params: dict | None = None,
+        timeout: int | None = None,
+        data: dict | list | None = None,
     ) -> bool:
-        self._fleet.delete(endpoint.strip("/"), params=params, timeout=timeout)
+        self._fleet.delete(
+            endpoint.strip("/"), json=data, params=params, timeout=timeout
+        )
         return True
 
     def _list(

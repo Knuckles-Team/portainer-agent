@@ -118,5 +118,5 @@ class Api(BaseApiClient):
         return self._get(f"edge_stacks/{stack_id}/file")
 
     def get_edge_stack_status(self, stack_id: int) -> dict:
-        """Get edge stack deployment status."""
-        return self._get(f"edge_stacks/{stack_id}/status")
+        """Get edge stack deployment status, one entry per environment."""
+        return self._get(f"edge_stacks/{stack_id}").get("Status") or {}

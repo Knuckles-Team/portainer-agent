@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Create and delete a Kubernetes namespace, delete a Kubernetes volume, get a template file and update a stack's Git settings send the request that Portainer 2.45 serves. Before, Portainer refused each of them.
+- The edge stack status and the environment settings are read from the edge stack and the environment; Portainer has no separate read for them.
+
+### Changed
+- `portainer_get_template_file` asks for confirmation first, because its request is a POST.
+
+### Removed
+- `portainer_get_resource_controls`: Portainer has no listing of resource controls.
+
 ## [2.4.1] - 2026-12-03
 
 ### Changed

@@ -243,7 +243,9 @@ class Api(BaseApiClient):
         if "prune" in kwargs and "Prune" not in kwargs:
             kwargs["Prune"] = kwargs.pop("prune")
         kwargs = self._inject_git_auth(kwargs)
-        return self._put(f"stacks/{stack_id}/git?endpointId={endpoint_id}", data=kwargs)
+        return self._post(
+            f"stacks/{stack_id}/git?endpointId={endpoint_id}", data=kwargs
+        )
 
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def redeploy_stack_git(self, stack_id: int, endpoint_id: int, **kwargs) -> dict:
