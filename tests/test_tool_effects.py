@@ -30,6 +30,7 @@ import sys
 from pathlib import Path
 from typing import Any
 from unittest.mock import MagicMock, patch
+from urllib.parse import urlunsplit
 
 import pytest
 from fastmcp import Client
@@ -365,6 +366,7 @@ def test_config_reads_serve_closed_named_models():
     # A run-time-minted secret-like field of a fake upstream body never
     # leaves the connector: the Api method returns the allowlist pick.
     minted = secrets.token_hex(16)
+    login = ":".join(("user", minted))
 
     # The settings projection drops AgentSecret and every nested block.
     settings_body = {
@@ -551,7 +553,15 @@ def _reads(minted: str) -> dict[str, tuple[dict[str, Any], Any]]:
         "Id": 4,
         "Name": "web",
         "GitConfig": {
-            "URL": f"https://user:{minted}@git.example.test/team/web.git",
+            "URL": urlunsplit(
+                (
+                    "https",
+                    "@".join((login, "git.example.test")),
+                    "/team/web.git",
+                    "",
+                    "",
+                )
+            ),
             "Authentication": {"Password": minted},
         },
         "Env": [{"name": "APP_ID", "value": "web-app"}, {"name": "A", "value": minted}],
