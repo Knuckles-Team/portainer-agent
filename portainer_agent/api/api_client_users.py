@@ -4,6 +4,7 @@ from typing import Any
 from portainer_agent.api.api_client_base import BaseApiClient
 from portainer_agent.api.api_models import (
     GitCredentialView,
+    project_api_tokens,
     project_git_credential,
     project_git_credentials,
 )
@@ -65,9 +66,10 @@ class Api(BaseApiClient):
         """Get team memberships for a user."""
         return self._get(f"users/{user_id}/memberships")
 
-    def get_user_tokens(self, user_id: int) -> Any:
-        """List API tokens for a user."""
-        return self._get(f"users/{user_id}/tokens")
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+    def get_user_tokens(self, user_id: int) -> dict[str, Any]:
+        """List a user's API token records (never a token or its digest)."""
+        return project_api_tokens(self._get(f"users/{user_id}/tokens"))
 
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_user_token(self, user_id: int, description: str = "", **kwargs) -> dict:
@@ -176,7 +178,7 @@ class Api(BaseApiClient):
     # unattended — the durable fix for the "stack has no stored git credential, so
     # redeploy_stack_git hangs" problem.
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
-    def get_user_git_credentials(self, user_id: int) -> list[GitCredentialView]:
+    def get_user_git_credentials(self, user_id: int) -> dict[str, Any]:
         """List a user's saved Git credentials (passwords are never returned)."""
         body = self._get(f"users/{user_id}/gitcredentials")
         return project_git_credentials(body)

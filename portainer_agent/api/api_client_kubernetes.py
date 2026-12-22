@@ -3,11 +3,8 @@ from typing import Any
 
 from portainer_agent.api.api_client_base import BaseApiClient
 from portainer_agent.api.api_models import (
-    KubernetesApplicationView,
     KubernetesConfigMapCountView,
-    KubernetesConfigMapView,
     KubernetesConfigView,
-    KubernetesSecretMapView,
     project_applications,
     project_configmap_count,
     project_configmaps,
@@ -65,7 +62,7 @@ class Api(BaseApiClient):
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_kubernetes_applications(
         self, environment_id: int, **filters
-    ) -> list[KubernetesApplicationView]:
+    ) -> dict[str, Any]:
         """List Kubernetes applications (deployments, statefulsets, daemonsets)."""
         body = self._list(f"kubernetes/{environment_id}/applications", **filters)
         return project_applications(body)
@@ -113,7 +110,7 @@ class Api(BaseApiClient):
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_kubernetes_configmaps(
         self, environment_id: int, **filters
-    ) -> list[KubernetesConfigMapView]:
+    ) -> dict[str, Any]:
         """List Kubernetes configmaps."""
         body = self._list(f"kubernetes/{environment_id}/configmaps", **filters)
         return project_configmaps(body)
@@ -124,13 +121,11 @@ class Api(BaseApiClient):
     ) -> KubernetesConfigMapCountView:
         """Get configmap count."""
         return project_configmap_count(
-            self._get(f"kubernetes/{environment_id}/configmaps/count")
+            environment_id, self._get(f"kubernetes/{environment_id}/configmaps/count")
         )
 
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
-    def get_kubernetes_secrets(
-        self, environment_id: int, **filters
-    ) -> list[KubernetesSecretMapView]:
+    def get_kubernetes_secrets(self, environment_id: int, **filters) -> dict[str, Any]:
         """List Kubernetes secrets."""
         body = self._list(f"kubernetes/{environment_id}/secrets", **filters)
         return project_secrets(body)
@@ -164,6 +159,7 @@ class Api(BaseApiClient):
         """List events in a specific namespace."""
         return self._get(f"kubernetes/{environment_id}/namespaces/{namespace}/events")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def describe_kubernetes_resource(self, environment_id: int, **kwargs) -> dict:
         """Describe a Kubernetes resource."""
         return self._get(f"kubernetes/{environment_id}/describe", params=kwargs)

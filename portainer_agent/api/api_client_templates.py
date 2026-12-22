@@ -17,10 +17,12 @@ class Api(BaseApiClient):
         """List the Helm charts of one chart repository (its URL, required)."""
         return self._get("templates/helm", params={"repo": repo})
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_custom_templates(self) -> Any:
         """List custom templates."""
         return self._get("custom_templates")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_custom_template(self, template_id: int) -> dict:
         """Get a specific custom template."""
         return self._get(f"custom_templates/{template_id}")
@@ -73,6 +75,7 @@ class Api(BaseApiClient):
         """Delete a custom template."""
         return self._delete(f"custom_templates/{template_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_custom_template_file(self, template_id: int) -> dict:
         """Get custom template compose file content."""
         return self._get(f"custom_templates/{template_id}/file")

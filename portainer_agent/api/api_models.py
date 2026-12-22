@@ -66,6 +66,7 @@ class KubernetesConfigMapView(TypedDict):
     UID: str
     CreationDate: str
     IsUsed: bool
+    ConfigurationOwner: str
 
 
 class KubernetesSecretMapView(TypedDict):
@@ -76,11 +77,14 @@ class KubernetesSecretMapView(TypedDict):
     UID: str
     CreationDate: str
     IsUsed: bool
+    ConfigurationOwner: str
+    SecretType: str
 
 
 class KubernetesConfigMapCountView(TypedDict):
-    """The configmap count endpoint answers a bare integer; the model names it."""
+    """The bare integer of the count endpoint, with the environment it counts."""
 
+    environment_id: int
     count: int
 
 
@@ -138,6 +142,7 @@ class SettingsView(TypedDict):
     ForceSecureCookies: bool
     IsDockerDesktopExtension: bool
     TrustOnFirstConnect: bool
+    AuthenticationMethod: int
     EdgeAgentCheckinInterval: int
     EdgePortainerUrl: str
     HelmRepositoryURL: str
@@ -150,13 +155,15 @@ class SettingsView(TypedDict):
 
 
 class RegistryView(TypedDict):
-    """One registry record; AccessToken/AccessTokenExpiry/Password are not picked."""
+    """One registry record; AccessToken, Password and provider data are not picked."""
 
     Id: int
     Name: str
     Type: int
     URL: str
     BaseURL: str
+    Authentication: bool
+    Username: str
 
 
 class WebhookView(TypedDict):
@@ -167,6 +174,87 @@ class WebhookView(TypedDict):
     RegistryId: int
     ResourceId: str
     Type: int
+
+
+class ApiTokenView(TypedDict):
+    """One API token record; the digest of the token is not picked."""
+
+    id: int
+    userId: int
+    description: str
+    prefix: str
+    dateCreated: int
+    lastUsed: int
+
+
+class SnapshotView(TypedDict):
+    """The counters of one environment snapshot, without its raw engine dump."""
+
+    Time: int
+    DockerVersion: str
+    Swarm: bool
+    IsPodman: bool
+    NodeCount: int
+    TotalCPU: int
+    TotalMemory: int
+    ContainerCount: int
+    RunningContainerCount: int
+    StoppedContainerCount: int
+    HealthyContainerCount: int
+    UnhealthyContainerCount: int
+    ImageCount: int
+    VolumeCount: int
+    ServiceCount: int
+    StackCount: int
+
+
+class EndpointView(TypedDict):
+    """One environment; EdgeKey, AzureCredentials and TLSConfig are not picked."""
+
+    Id: int
+    Name: str
+    Type: int
+    URL: str
+    PublicURL: str
+    Status: int
+    GroupId: int
+    TagIds: list[int] | None
+    ContainerEngine: str
+    ComposeSyntaxMaxVersion: str
+    EdgeID: str
+    EdgeCheckinInterval: int
+    LastCheckInDate: int
+    Heartbeat: bool
+    UserTrusted: bool
+    Snapshots: list[SnapshotView] | None
+
+
+class GitSourceView(TypedDict):
+    """Where a stack comes from; the Git credentials are not picked."""
+
+    URL: str
+    ReferenceName: str
+    ConfigFilePath: str
+    ConfigHash: str
+
+
+class StackView(TypedDict):
+    """One stack of the list; only the APP_ID link value of Env is served."""
+
+    Id: int
+    Name: str
+    Type: int
+    Status: int
+    EndpointId: int
+    SwarmId: str
+    Namespace: str
+    EntryPoint: str
+    CreatedBy: str
+    CreationDate: int
+    UpdatedBy: str
+    UpdateDate: int
+    GitConfig: GitSourceView | None
+    Env: list[dict[str, str]]
 
 
 def _keys(model: type) -> tuple[str, ...]:
@@ -185,7 +273,12 @@ def _pick(body: Any, model: type) -> dict[str, Any]:
 
 
 def _pick_list(body: Any, model: type) -> list[dict[str, Any]]:
-    """Pick the model's allowlist out of every record of an upstream array."""
+    """Pick the model's allowlist out of every record of an upstream array.
+
+    The upstream server answers ``null`` for an empty array.
+    """
+    if body is None:
+        return []
     if not isinstance(body, list):
         raise ValueError(
             f"upstream body is not an array ({type(body).__name__}); "
@@ -194,30 +287,75 @@ def _pick_list(body: Any, model: type) -> list[dict[str, Any]]:
     return [_pick(item, model) for item in body]
 
 
-def project_configmaps(body: Any) -> list[KubernetesConfigMapView]:
+def _page(body: Any, model: type) -> dict[str, Any]:
+    """The picked records of an upstream array with their number."""
+    items = _pick_list(body, model)
+    return {"items": items, "count": len(items)}
+
+
+def project_configmaps(body: Any) -> dict[str, Any]:
     """Project configmap records onto the documented allowlist."""
-    return cast(
-        list[KubernetesConfigMapView], _pick_list(body, KubernetesConfigMapView)
-    )
+    return _page(body, KubernetesConfigMapView)
 
 
-def project_secrets(body: Any) -> list[KubernetesSecretMapView]:
+def project_secrets(body: Any) -> dict[str, Any]:
     """Project secret records onto the documented allowlist (Data dropped)."""
-    return cast(
-        list[KubernetesSecretMapView], _pick_list(body, KubernetesSecretMapView)
-    )
+    return _page(body, KubernetesSecretMapView)
 
 
-def project_applications(body: Any) -> list[KubernetesApplicationView]:
+def project_applications(body: Any) -> dict[str, Any]:
     """Project application records onto the documented allowlist."""
-    return cast(
-        list[KubernetesApplicationView], _pick_list(body, KubernetesApplicationView)
-    )
+    return _page(body, KubernetesApplicationView)
 
 
-def project_configmap_count(body: Any) -> KubernetesConfigMapCountView:
+def project_configmap_count(
+    environment_id: int, body: Any
+) -> KubernetesConfigMapCountView:
     """Name the bare integer the configmap count endpoint answers."""
-    return cast(KubernetesConfigMapCountView, {"count": int(body)})
+    return {"environment_id": environment_id, "count": int(body)}
+
+
+def project_api_tokens(body: Any) -> dict[str, Any]:
+    """Project API token records onto the allowlist (digests dropped)."""
+    return _page(body, ApiTokenView)
+
+
+def project_endpoint(body: Any) -> dict[str, Any]:
+    """Project one environment onto the allowlist (EdgeKey dropped)."""
+    view = _pick(body, EndpointView)
+    if "Snapshots" in view:
+        view["Snapshots"] = _pick_list(view["Snapshots"], SnapshotView)
+    return view
+
+
+def _without_userinfo(url: Any) -> str:
+    """A Git remote without a user name or token embedded in it."""
+    text = str(url or "")
+    scheme, separator, rest = text.partition("://")
+    if not separator:
+        return text
+    host, slash, path = rest.partition("/")
+    return f"{scheme}://{host.rpartition('@')[2]}{slash}{path}"
+
+
+def project_stacks(body: Any) -> list[dict[str, Any]]:
+    """Project stack records: Git credentials and Env values are dropped.
+
+    ``APP_ID`` is the public identifier that links a stack to its identity
+    client, so it is the one Env value that is served.
+    """
+    stacks = _pick_list(body, StackView)
+    for stack in stacks:
+        if stack.get("GitConfig"):
+            source = _pick(stack["GitConfig"], GitSourceView)
+            stack["GitConfig"] = {**source, "URL": _without_userinfo(source.get("URL"))}
+        if "Env" in stack:
+            stack["Env"] = [
+                {"name": pair["name"], "value": pair["value"]}
+                for pair in _entries(stack["Env"])
+                if pair.get("name") == "APP_ID" and "value" in pair
+            ]
+    return stacks
 
 
 def project_git_credential(body: Any) -> GitCredentialView:
@@ -225,9 +363,9 @@ def project_git_credential(body: Any) -> GitCredentialView:
     return cast(GitCredentialView, _pick(body, GitCredentialView))
 
 
-def project_git_credentials(body: Any) -> list[GitCredentialView]:
+def project_git_credentials(body: Any) -> dict[str, Any]:
     """Project Git credential records onto the allowlist (passwords dropped)."""
-    return cast(list[GitCredentialView], _pick_list(body, GitCredentialView))
+    return _page(body, GitCredentialView)
 
 
 def project_registry_configure() -> RegistryConfigureView:
@@ -245,14 +383,14 @@ def project_registry(body: Any) -> RegistryView:
     return cast(RegistryView, _pick(body, RegistryView))
 
 
-def project_registries(body: Any) -> list[RegistryView]:
+def project_registries(body: Any) -> dict[str, Any]:
     """Project registry records onto the allowlist (credentials dropped)."""
-    return cast(list[RegistryView], _pick_list(body, RegistryView))
+    return _page(body, RegistryView)
 
 
-def project_webhooks(body: Any) -> list[WebhookView]:
+def project_webhooks(body: Any) -> dict[str, Any]:
     """Project webhook records onto the allowlist (tokens dropped)."""
-    return cast(list[WebhookView], _pick_list(body, WebhookView))
+    return _page(body, WebhookView)
 
 
 def _parse_kubeconfig(body: Any) -> dict[str, Any]:
@@ -294,13 +432,16 @@ def _cluster(entry: dict[str, Any]) -> KubernetesClusterView:
 
 
 def _context(entry: dict[str, Any]) -> KubernetesContextView:
+    context = entry.get("context")
+    if not isinstance(context, dict):
+        context = {}
     return cast(
         KubernetesContextView,
         {
             "name": str(entry.get("name", "")),
-            "cluster": str(entry.get("cluster", "")),
-            "user": str(entry.get("user", "")),
-            "namespace": str(entry.get("namespace", "")),
+            "cluster": str(context.get("cluster", "")),
+            "user": str(context.get("user", "")),
+            "namespace": str(context.get("namespace", "")),
         },
     )
 

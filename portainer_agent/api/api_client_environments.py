@@ -2,7 +2,7 @@
 from typing import Any
 
 from portainer_agent.api.api_client_base import BaseApiClient
-from portainer_agent.api.api_models import RegistryView, project_registries
+from portainer_agent.api.api_models import project_endpoint, project_registries
 
 
 def _entitled(namespace: str, names: list[str]) -> list[str]:
@@ -18,6 +18,7 @@ def _entitled(namespace: str, names: list[str]) -> list[str]:
 
 
 class Api(BaseApiClient):
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_endpoints(
         self, limit: int | None = None, offset: int | None = None, **filters
     ) -> Any:
@@ -33,8 +34,10 @@ class Api(BaseApiClient):
                 for e in endpoints
                 if not isinstance(e, dict) or not e.get("Name") or e["Name"] in entitled
             ]
+            return [project_endpoint(e) for e in endpoints]
         return endpoints
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_endpoint(self, endpoint_id: int) -> dict:
         """Get a specific environment by ID. Denied if not entitled."""
         endpoint = self._get(f"endpoints/{endpoint_id}")
@@ -43,7 +46,7 @@ class Api(BaseApiClient):
             raise PermissionError(
                 f"Your identity is not entitled to the Portainer environment '{name}'."
             )
-        return endpoint
+        return project_endpoint(endpoint)
 
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_endpoint(
@@ -93,7 +96,7 @@ class Api(BaseApiClient):
         return self._put(f"endpoints/{endpoint_id}/settings", data=kwargs)
 
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
-    def get_endpoint_registries(self, endpoint_id: int) -> list[RegistryView]:
+    def get_endpoint_registries(self, endpoint_id: int) -> dict[str, Any]:
         """List registries for an environment."""
         return project_registries(self._get(f"endpoints/{endpoint_id}/registries"))
 

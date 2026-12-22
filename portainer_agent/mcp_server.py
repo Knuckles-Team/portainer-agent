@@ -7,7 +7,7 @@ ingestion tools are written by hand.
 
 import warnings
 
-from fastmcp import FastMCP
+from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
 from pydantic import Field
 
@@ -26,6 +26,7 @@ warnings.filterwarnings("ignore", message=".*urllib3.*or charset_normalizer.*")
 from typing import Any
 
 from scion_sdk.mcp.concurrency import run_blocking
+from scion_sdk.mcp.destructive import guard_destructive
 
 from portainer_agent.auth import get_client
 
@@ -47,6 +48,11 @@ def register_ingest_tools(mcp: FastMCP):
         body_json: str | None = Field(
             default=None, description="JSON-encoded request body."
         ),
+        confirm: bool = Field(
+            default=False,
+            description="Explicitly confirm; needed only when the client cannot answer a prompt.",
+        ),
+        ctx: Context | None = None,
         client=Depends(get_client),
     ) -> Any:
         """Send an authenticated request to any Portainer API endpoint.
@@ -54,6 +60,14 @@ def register_ingest_tools(mcp: FastMCP):
         Covers REST operations that have no dedicated typed tool. Prefer the typed
         tool when one exists; a non-GET call changes state.
         """
+        refused = await guard_destructive(
+            ctx,
+            "portainer_system_raw_request",
+            {"http_method": http_method, "api_path": api_path},
+            confirm=confirm is True,
+        )
+        if refused is not None:
+            return refused
         import json as _json
 
         return await run_blocking(
@@ -70,8 +84,13 @@ def register_ingest_tools(mcp: FastMCP):
             default=True,
             description="Also list and ingest all stacks and link them to their environments.",
         ),
+        confirm: bool = Field(
+            default=False,
+            description="Explicitly confirm; needed only when the client cannot answer a prompt.",
+        ),
+        ctx: Context | None = None,
         client=Depends(get_client),
-    ) -> dict:
+    ) -> Any:
         """Natively ingest Portainer environments (+ stacks) into medulla.
 
         Lists endpoints via the Portainer API and pushes them as typed ``:Environment``
@@ -80,6 +99,14 @@ def register_ingest_tools(mcp: FastMCP):
         Best-effort: ``ingested`` is ``None`` when no engine is reachable.
         CONCEPT:AU-KG.ingest.enterprise-source-extractor.
         """
+        refused = await guard_destructive(
+            ctx,
+            "portainer_ingest_environments",
+            {"include_stacks": include_stacks},
+            confirm=confirm is True,
+        )
+        if refused is not None:
+            return refused
         from portainer_agent.kg_ingest import ingest_environments, ingest_stacks
 
         def _records(res: Any) -> list[dict]:
@@ -108,8 +135,13 @@ def register_ingest_tools(mcp: FastMCP):
         environment_id: int = Field(
             description="Environment (endpoint) id to list containers in."
         ),
+        confirm: bool = Field(
+            default=False,
+            description="Explicitly confirm; needed only when the client cannot answer a prompt.",
+        ),
+        ctx: Context | None = None,
         client=Depends(get_client),
-    ) -> dict:
+    ) -> Any:
         """Natively ingest an environment's Docker containers into medulla.
 
         Lists containers in ``environment_id`` and pushes them as typed ``:Container``
@@ -117,6 +149,14 @@ def register_ingest_tools(mcp: FastMCP):
         label is present). Best-effort: ``ingested`` is ``None`` with no reachable engine.
         CONCEPT:AU-KG.ingest.enterprise-source-extractor.
         """
+        refused = await guard_destructive(
+            ctx,
+            "portainer_ingest_containers",
+            {"environment_id": environment_id},
+            confirm=confirm is True,
+        )
+        if refused is not None:
+            return refused
         from portainer_agent.kg_ingest import ingest_containers
 
         res = await run_blocking(client.list_containers, endpoint_id=environment_id)

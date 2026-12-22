@@ -248,7 +248,7 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ToolStep(
                 "portainer_get_endpoint_registries",
                 params=("endpoint_id",),
-                result=("result",),
+                result=("items", "count"),
                 refusals=(Refusal("not_found", "the named object does not exist"),),
             ),
             ToolStep(
@@ -673,7 +673,7 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ToolStep(
                 "portainer_get_kubernetes_applications",
                 params=("environment_id",),
-                result=("result",),
+                result=("items", "count"),
                 refusals=(Refusal("not_found", "the named object does not exist"),),
             ),
             ToolStep(
@@ -697,13 +697,13 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ToolStep(
                 "portainer_get_kubernetes_configmap_count",
                 params=("environment_id",),
-                result=("result",),
+                result=("environment_id", "count"),
                 refusals=(Refusal("not_found", "the named object does not exist"),),
             ),
             ToolStep(
                 "portainer_get_kubernetes_configmaps",
                 params=("environment_id",),
-                result=("result",),
+                result=("items", "count"),
                 refusals=(Refusal("not_found", "the named object does not exist"),),
             ),
             ToolStep(
@@ -835,7 +835,7 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ToolStep(
                 "portainer_get_kubernetes_secrets",
                 params=("environment_id",),
-                result=("result",),
+                result=("items", "count"),
                 refusals=(Refusal("not_found", "the named object does not exist"),),
             ),
             ToolStep(
@@ -1275,11 +1275,14 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ToolStep(
                 "portainer_get_endpoint_registries",
                 params=("endpoint_id",),
-                result=("result",),
+                result=("items", "count"),
                 refusals=(Refusal("not_found", "the named object does not exist"),),
             ),
             ToolStep(
-                "portainer_get_registries", params=(), result=("result",), refusals=()
+                "portainer_get_registries",
+                params=(),
+                result=("items", "count"),
+                refusals=(),
             ),
             ToolStep(
                 "portainer_get_registry",
@@ -1440,7 +1443,7 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ToolStep(
                 "portainer_get_user_git_credentials",
                 params=("user_id",),
-                result=("result",),
+                result=("items", "count"),
                 refusals=(Refusal("not_found", "the named object does not exist"),),
             ),
             ToolStep(
@@ -1452,7 +1455,7 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ToolStep(
                 "portainer_get_user_tokens",
                 params=("user_id",),
-                result=("result",),
+                result=("items", "count"),
                 refusals=(Refusal("not_found", "the named object does not exist"),),
             ),
             ToolStep("portainer_get_users", params=(), result=("result",), refusals=()),
@@ -1552,7 +1555,10 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
             ),
             ToolStep("portainer_get_tags", params=(), result=("result",), refusals=()),
             ToolStep(
-                "portainer_get_webhooks", params=(), result=("result",), refusals=()
+                "portainer_get_webhooks",
+                params=(),
+                result=("items", "count"),
+                refusals=(),
             ),
             ToolStep(
                 "portainer_update_resource_control",

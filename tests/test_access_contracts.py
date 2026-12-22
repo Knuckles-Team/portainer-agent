@@ -33,17 +33,10 @@ def test_competency_contracts_certified():
 
     async def call():
         mcp = build_server("portainer_agent", command_args=[])[1]
-        with patch.object(Api, "get_stacks", return_value=recording):
+        with patch.object(Api, "_get", return_value=recording):
             async with Client(mcp) as client:
-                # get_stacks is a value-bearing read declared destructive
-                # (CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011/R012): the
-                # caller confirms explicitly and presents the owner
-                # approval reference the fleet call gate requires.
                 return await client.call_tool(
-                    contract.operation,
-                    {"confirm": True},
-                    meta={"arbora/approval_ref": "access-contract-certification"},
-                    raise_on_error=False,
+                    contract.operation, {}, raise_on_error=False
                 )
 
     result = asyncio.run(call())

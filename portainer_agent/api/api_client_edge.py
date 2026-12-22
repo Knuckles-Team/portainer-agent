@@ -55,6 +55,7 @@ class Api(BaseApiClient):
         """Delete an edge job."""
         return self._delete(f"edge_jobs/{job_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_edge_job_file(self, job_id: int) -> dict:
         """Get the script file content for an edge job."""
         return self._get(f"edge_jobs/{job_id}/file")
@@ -111,6 +112,7 @@ class Api(BaseApiClient):
         """Delete an edge stack."""
         return self._delete(f"edge_stacks/{stack_id}")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_edge_stack_file(self, stack_id: int) -> dict:
         """Get the compose file content for an edge stack."""
         return self._get(f"edge_stacks/{stack_id}/file")

@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+from typing import Any
 
 from portainer_agent.api.api_client_base import BaseApiClient
 from portainer_agent.api.api_models import (
@@ -12,7 +13,7 @@ from portainer_agent.api.api_models import (
 
 class Api(BaseApiClient):
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
-    def get_registries(self) -> list[RegistryView]:
+    def get_registries(self) -> dict[str, Any]:
         """List all Docker registries."""
         return project_registries(self._get("registries"))
 

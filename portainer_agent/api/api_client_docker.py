@@ -39,6 +39,7 @@ class Api(BaseApiClient):
             params=params,
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def inspect_container(self, endpoint_id: int, container_id: str) -> dict:
         """Inspect a container."""
         return self._get(
@@ -115,10 +116,12 @@ class Api(BaseApiClient):
             self._docker_url(endpoint_id, "containers/prune"), data=params
         )
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def list_services(self, endpoint_id: int, **params) -> list[dict]:
         """List Swarm services."""
         return self._get(self._docker_url(endpoint_id, "services"), params=params)
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def inspect_service(self, endpoint_id: int, service_id: str) -> dict:
         """Inspect a Swarm service."""
         return self._get(self._docker_url(endpoint_id, f"services/{service_id}"))

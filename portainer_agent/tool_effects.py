@@ -121,7 +121,7 @@ EFFECTS: dict[str, str] = {
     "portainer_delete_user_helm_repository": "write",
     "portainer_delete_user_token": "write",
     "portainer_delete_webhook": "write",
-    "portainer_describe_kubernetes_resource": "read",
+    "portainer_describe_kubernetes_resource": "write",
     "portainer_docker_get_system_df": "read",
     "portainer_drain_kubernetes_node": "write",
     "portainer_export_all_stacks": "write",
@@ -129,9 +129,9 @@ EFFECTS: dict[str, str] = {
     "portainer_get_container_logs": "read",
     "portainer_get_container_stats": "read",
     "portainer_get_current_user": "read",
-    "portainer_get_custom_template": "read",
-    "portainer_get_custom_template_file": "read",
-    "portainer_get_custom_templates": "read",
+    "portainer_get_custom_template": "write",
+    "portainer_get_custom_template_file": "write",
+    "portainer_get_custom_templates": "write",
     "portainer_get_docker_dashboard": "read",
     "portainer_get_docker_df": "read",
     "portainer_get_docker_events": "read",
@@ -141,18 +141,18 @@ EFFECTS: dict[str, str] = {
     "portainer_get_edge_group": "read",
     "portainer_get_edge_groups": "read",
     "portainer_get_edge_job": "read",
-    "portainer_get_edge_job_file": "read",
+    "portainer_get_edge_job_file": "write",
     "portainer_get_edge_job_task_logs": "read",
     "portainer_get_edge_job_tasks": "read",
     "portainer_get_edge_jobs": "read",
     "portainer_get_edge_stack": "read",
-    "portainer_get_edge_stack_file": "read",
+    "portainer_get_edge_stack_file": "write",
     "portainer_get_edge_stack_status": "read",
     "portainer_get_edge_stacks": "read",
     "portainer_get_endpoint": "read",
     "portainer_get_endpoint_group": "read",
     "portainer_get_endpoint_groups": "read",
-    "portainer_get_endpoint_registries": "write",
+    "portainer_get_endpoint_registries": "read",
     "portainer_get_endpoint_relations": "read",
     "portainer_get_endpoint_settings": "read",
     "portainer_get_endpoints": "read",
@@ -161,12 +161,12 @@ EFFECTS: dict[str, str] = {
     "portainer_get_helm_templates": "read",
     "portainer_get_image_history": "read",
     "portainer_get_kubernetes_application_count": "read",
-    "portainer_get_kubernetes_applications": "write",
+    "portainer_get_kubernetes_applications": "read",
     "portainer_get_kubernetes_cluster_role_bindings": "read",
     "portainer_get_kubernetes_cluster_roles": "read",
-    "portainer_get_kubernetes_config": "write",
+    "portainer_get_kubernetes_config": "read",
     "portainer_get_kubernetes_configmap_count": "read",
-    "portainer_get_kubernetes_configmaps": "write",
+    "portainer_get_kubernetes_configmaps": "read",
     "portainer_get_kubernetes_cron_jobs": "read",
     "portainer_get_kubernetes_dashboard": "read",
     "portainer_get_kubernetes_events": "read",
@@ -188,7 +188,7 @@ EFFECTS: dict[str, str] = {
     "portainer_get_kubernetes_role_bindings": "read",
     "portainer_get_kubernetes_roles": "read",
     "portainer_get_kubernetes_secret_count": "read",
-    "portainer_get_kubernetes_secrets": "write",
+    "portainer_get_kubernetes_secrets": "read",
     "portainer_get_kubernetes_service_accounts": "write",
     "portainer_get_kubernetes_service_count": "read",
     "portainer_get_kubernetes_services": "read",
@@ -196,18 +196,18 @@ EFFECTS: dict[str, str] = {
     "portainer_get_kubernetes_volumes": "read",
     "portainer_get_motd": "read",
     "portainer_get_public_settings": "read",
-    "portainer_get_registries": "write",
-    "portainer_get_registry": "write",
+    "portainer_get_registries": "read",
+    "portainer_get_registry": "read",
     "portainer_get_resource_controls": "read",
     "portainer_get_roles": "read",
     "portainer_get_service_logs": "read",
-    "portainer_get_settings": "write",
+    "portainer_get_settings": "read",
     "portainer_get_ssl_settings": "read",
     "portainer_get_stack": "write",
     "portainer_get_stack_by_name": "write",
-    "portainer_get_stack_file": "read",
+    "portainer_get_stack_file": "write",
     "portainer_get_stack_logs": "read",
-    "portainer_get_stacks": "write",
+    "portainer_get_stacks": "read",
     "portainer_get_status": "read",
     "portainer_get_system_info": "read",
     "portainer_get_system_nodes": "read",
@@ -221,28 +221,28 @@ EFFECTS: dict[str, str] = {
     "portainer_get_template_file": "read",
     "portainer_get_templates": "read",
     "portainer_get_user": "read",
-    "portainer_get_user_git_credential": "write",
-    "portainer_get_user_git_credentials": "write",
+    "portainer_get_user_git_credential": "read",
+    "portainer_get_user_git_credentials": "read",
     "portainer_get_user_helm_repositories": "read",
     "portainer_get_user_memberships": "read",
     "portainer_get_user_tokens": "read",
     "portainer_get_users": "read",
-    "portainer_get_webhooks": "write",
+    "portainer_get_webhooks": "read",
     "portainer_git_fetch_custom_template": "write",
-    "portainer_ingest_containers": "read",
-    "portainer_ingest_environments": "read",
+    "portainer_ingest_containers": "write",
+    "portainer_ingest_environments": "write",
     "portainer_init_admin": "write",
-    "portainer_inspect_container": "read",
+    "portainer_inspect_container": "write",
     "portainer_inspect_exec": "read",
     "portainer_inspect_image": "read",
     "portainer_inspect_network": "read",
-    "portainer_inspect_service": "read",
+    "portainer_inspect_service": "write",
     "portainer_inspect_volume": "read",
     "portainer_install_helm_chart": "write",
     "portainer_list_containers": "read",
     "portainer_list_images": "read",
     "portainer_list_networks": "read",
-    "portainer_list_services": "read",
+    "portainer_list_services": "write",
     "portainer_list_volumes": "read",
     "portainer_logout": "write",
     "portainer_migrate_stack": "write",
@@ -294,40 +294,44 @@ EFFECTS: dict[str, str] = {
     "portainer_validate_oauth": "write",
 }
 
-#: Tools whose upstream response can hold a credential, secret, token, key,
-#: password, session, recovery code, connection string or any other
-#: secret-capable value (row R011): the response shapes are documented from
-#: the pinned Portainer CE swagger 2.45 and the vendored PortainerEE API
-#: 2.39.0 references. authenticate and validate_oauth answer a JWT session
-#: token; the kubeconfig carries the users' client credentials; the
-#: configmap/secret Data, the application Configurations Data, the settings
-#: AgentSecret, the Git credential password, the stack GitConfig Git
-#: credentials, the registry AccessToken/Password and the webhook Token are
-#: credential material. get_kubernetes_service_accounts is declared without a
-#: model because its response shape is not documented in the pinned upstream
-#: references — an unverifiable response is declared, never assumed clean.
-#: Every member is a table write: served ``read_only_hint`` false and
-#: ``destructive_hint`` true.
+#: Tools that return a value which can be a credential (row R011):
+#: authenticate and validate_oauth answer a session token; a stack record
+#: carries its Env values; a container, a service and a compose, job or
+#: template file carry environment values; a custom template carries Git
+#: credentials; describing a Kubernetes configmap prints its data; the shape
+#: of a service account reply is not documented for this route. Each returns
+#: its real content and is served destructive, so the caller is asked first.
+#: A read whose projection drops every such value is not here: it is a read.
 VALUE_BEARING: frozenset[str] = frozenset(
     {
-        "portainer_authenticate",
-        "portainer_validate_oauth",
-        "portainer_get_kubernetes_config",
-        "portainer_get_kubernetes_configmaps",
-        "portainer_get_kubernetes_secrets",
-        "portainer_get_kubernetes_applications",
-        "portainer_get_kubernetes_service_accounts",
-        "portainer_get_settings",
-        "portainer_get_user_git_credential",
-        "portainer_get_user_git_credentials",
         "portainer_associate_stack",
-        "portainer_get_stacks",
+        "portainer_authenticate",
+        "portainer_describe_kubernetes_resource",
+        "portainer_get_custom_template",
+        "portainer_get_custom_template_file",
+        "portainer_get_custom_templates",
+        "portainer_get_edge_job_file",
+        "portainer_get_edge_stack_file",
+        "portainer_get_kubernetes_service_accounts",
         "portainer_get_stack",
         "portainer_get_stack_by_name",
-        "portainer_get_registries",
-        "portainer_get_registry",
-        "portainer_get_endpoint_registries",
-        "portainer_get_webhooks",
+        "portainer_get_stack_file",
+        "portainer_inspect_container",
+        "portainer_inspect_service",
+        "portainer_list_services",
+        "portainer_validate_oauth",
+    }
+)
+
+#: Hand-written tools with no Api method to declare (row R012): the raw
+#: request sends any verb, and the ingest tools write to the knowledge graph.
+#: The declaration is applied to the served function, which asks through
+#: ``guard_destructive`` itself.
+HAND_WRITTEN_WRITES: frozenset[str] = frozenset(
+    {
+        "portainer_ingest_containers",
+        "portainer_ingest_environments",
+        "portainer_system_raw_request",
     }
 )
 
@@ -366,10 +370,12 @@ LOCAL_SIDE_EFFECT_READS: frozenset[str] = frozenset(
 )
 
 #: Every tool carrying the explicit declaration on its Api method: exactly
-#: the table writes. The three sets above are the documented reason each
+#: the table writes with one. The sets above are the documented reason each
 #: declared read is a table write; the table is the single source of truth.
 DECLARED: frozenset[str] = frozenset(
-    tool for tool, effect in EFFECTS.items() if effect == WRITE
+    tool
+    for tool, effect in EFFECTS.items()
+    if effect == WRITE and tool not in HAND_WRITTEN_WRITES
 )
 
 #: The closed named output model of every modeled read (row R011): the served
@@ -388,13 +394,12 @@ CLOSED_OUTPUT_MODELS: dict[str, type] = {
     "portainer_get_registries": api_models.RegistryView,
     "portainer_get_registry": api_models.RegistryView,
     "portainer_get_endpoint_registries": api_models.RegistryView,
+    "portainer_get_user_tokens": api_models.ApiTokenView,
     "portainer_get_webhooks": api_models.WebhookView,
 }
 
-#: The modeled reads whose upstream body is an array: the served schema is
-#: FastMCP's own wrapping convention (an object whose ``result`` property is
-#: the array, ``x-fastmcp-wrap-result`` set), so the wire result stays the
-#: array the client already parses.
+#: The modeled reads whose upstream body is an array: served as an object with
+#: the picked records in ``items`` and their number in ``count``.
 LIST_MODELS: frozenset[str] = frozenset(
     {
         "portainer_get_kubernetes_configmaps",
@@ -403,6 +408,7 @@ LIST_MODELS: frozenset[str] = frozenset(
         "portainer_get_user_git_credentials",
         "portainer_get_registries",
         "portainer_get_endpoint_registries",
+        "portainer_get_user_tokens",
         "portainer_get_webhooks",
     }
 )
@@ -472,16 +478,17 @@ def closed_object_schema(model: type) -> dict[str, Any]:
 
 
 def closed_list_schema(model: type) -> dict[str, Any]:
-    """The closed served output schema of one array model: FastMCP's own
-    wrapping convention, so the wire result stays the array."""
+    """The closed served output schema of one array model: records and count."""
     items = _close(TypeAdapter(model).json_schema())
     return {
         "title": f"{model.__name__}List",
         "type": "object",
-        "properties": {"result": {"type": "array", "items": items}},
-        "required": ["result"],
+        "properties": {
+            "items": {"type": "array", "items": items},
+            "count": {"type": "integer"},
+        },
+        "required": ["items", "count"],
         "additionalProperties": False,
-        "x-fastmcp-wrap-result": True,
     }
 
 
@@ -505,6 +512,8 @@ def enforce_served_effects(mcp: Any) -> None:
             idempotent_hint=current.idempotent_hint if current is not None else None,
             open_world_hint=current.open_world_hint if current is not None else True,
         )
+        if tool_name in HAND_WRITTEN_WRITES:
+            destructive_operation(component.fn)
         model = CLOSED_OUTPUT_MODELS.get(tool_name)
         if model is not None:
             component.output_schema = (

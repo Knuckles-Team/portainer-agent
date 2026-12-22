@@ -3,6 +3,7 @@ import os
 from typing import Any
 
 from portainer_agent.api.api_client_base import BaseApiClient
+from portainer_agent.api.api_models import project_stacks
 
 # Keys (either casing) that indicate the caller already supplied git credentials.
 _GIT_AUTH_KEYS = (
@@ -53,10 +54,9 @@ class Api(BaseApiClient):
             pass
         return kwargs
 
-    # Stack reads stay un-modeled (row R011): the upstream body can hold
-    # GitConfig Git credentials, and the access contract consumes
-    # GitConfig.URL, so no closed model can be built without dropping a
-    # field a consumer needs — these tools are declared destructive instead.
+    # The list is the ingest source, so it is a closed read. One stack read by
+    # id or name returns the whole record with its Env values (redeploys pass
+    # them back), so those tools are declared destructive.
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_stacks(
         self,
@@ -64,8 +64,13 @@ class Api(BaseApiClient):
         offset: int | None = None,
         filters: dict[str, Any] | None = None,
     ) -> Any:
-        """List all stacks, optionally narrowed by query filters."""
-        return self._list("stacks", limit=limit, offset=offset, **(filters or {}))
+        """List all stacks, optionally narrowed by query filters.
+
+        Env values and Git credentials are not served; read one stack for them.
+        """
+        return project_stacks(
+            self._list("stacks", limit=limit, offset=offset, **(filters or {}))
+        )
 
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_stack(self, stack_id: int) -> dict:
@@ -77,13 +82,14 @@ class Api(BaseApiClient):
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_stack_by_name(self, name: str) -> dict:
         """Get a stack by name."""
-        stacks = self.get_stacks()
+        stacks = self._list("stacks")
         if isinstance(stacks, list):
             for s in stacks:
                 if s.get("Name") == name or s.get("name") == name:
                     return s
         return {"error": f"Stack with name '{name}' not found."}
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_stack_file(self, stack_id: int) -> dict:
         """Get the compose file content for a stack."""
         return self._get(f"stacks/{stack_id}/file")
