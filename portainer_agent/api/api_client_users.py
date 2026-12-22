@@ -136,10 +136,6 @@ class Api(BaseApiClient):
         """List all roles."""
         return self._get("roles")
 
-    def get_resource_controls(self) -> Any:
-        """List all resource controls."""
-        return self._get("resource_controls")
-
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def create_resource_control(
         self, resource_id: str, resource_type: str, **kwargs
@@ -177,6 +173,8 @@ class Api(BaseApiClient):
     # git-backed stack (RepositoryGitCredentialID) lets Portainer pull/redeploy it
     # unattended — the durable fix for the "stack has no stored git credential, so
     # redeploy_stack_git hangs" problem.
+    # Only the Business Edition serves these routes, up to version 2.42 (the 2.39
+    # long-term release included). The Community Edition never lists them.
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
     def get_user_git_credentials(self, user_id: int) -> dict[str, Any]:
         """List a user's saved Git credentials (passwords are never returned)."""

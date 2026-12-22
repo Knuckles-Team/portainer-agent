@@ -38,7 +38,8 @@ class Api(BaseApiClient):
     ) -> dict:
         """Create a Kubernetes namespace."""
         return self._post(
-            f"kubernetes/{environment_id}/namespaces/{namespace}", data=kwargs
+            f"kubernetes/{environment_id}/namespaces",
+            data={**kwargs, "Name": namespace},
         )
 
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
@@ -53,7 +54,7 @@ class Api(BaseApiClient):
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def delete_kubernetes_namespace(self, environment_id: int, namespace: str) -> bool:
         """Delete a Kubernetes namespace."""
-        return self._delete(f"kubernetes/{environment_id}/namespaces/{namespace}")
+        return self._delete(f"kubernetes/{environment_id}/namespaces", data=[namespace])
 
     def get_kubernetes_namespace_count(self, environment_id: int) -> dict:
         """Get namespace count."""
@@ -146,8 +147,15 @@ class Api(BaseApiClient):
     def delete_kubernetes_volume(
         self, environment_id: int, namespace: str, volume: str
     ) -> bool:
-        """Delete a Kubernetes volume."""
-        return self._delete(f"kubernetes/{environment_id}/volumes/{namespace}/{volume}")
+        """Delete a Kubernetes volume (its persistent volume claim).
+
+        Portainer has no volume deletion of its own; its web interface deletes the
+        claim through the environment's Kubernetes API proxy, and so does this.
+        """
+        return self._delete(
+            f"endpoints/{environment_id}/kubernetes/api/v1"
+            f"/namespaces/{namespace}/persistentvolumeclaims/{volume}"
+        )
 
     def get_kubernetes_events(self, environment_id: int) -> Any:
         """List Kubernetes events."""

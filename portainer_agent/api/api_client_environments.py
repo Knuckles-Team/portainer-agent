@@ -87,8 +87,10 @@ class Api(BaseApiClient):
         return self._post("endpoints/snapshot")
 
     def get_endpoint_settings(self, endpoint_id: int) -> dict:
-        """Get environment settings."""
-        return self._get(f"endpoints/{endpoint_id}/settings")
+        """Get environment settings (security settings and GPU management)."""
+        body = self._get(f"endpoints/{endpoint_id}")
+        keys = ("SecuritySettings", "EnableGPUManagement", "Gpus")
+        return {key: body[key] for key in keys if key in body}
 
     # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def update_endpoint_settings(self, endpoint_id: int, **kwargs) -> dict:

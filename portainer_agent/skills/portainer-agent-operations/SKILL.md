@@ -255,11 +255,10 @@ Set ownership and access control on resources and manage webhooks and tags. Cont
 4. `portainer_delete_resource_control`(control_id; optional confirm) (destructive: pass confirm=true only after the person agrees)
 5. `portainer_delete_tag`(tag_id; optional confirm) (destructive: pass confirm=true only after the person agrees)
 6. `portainer_delete_webhook`(webhook_id; optional confirm) (destructive: pass confirm=true only after the person agrees)
-7. `portainer_get_resource_controls`(no arguments)
-8. `portainer_get_tags`(no arguments)
-9. `portainer_get_webhooks`(no arguments)
-10. `portainer_update_resource_control`(control_id; optional params_json)
-11. `portainer_update_webhook`(webhook_id; optional params_json)
+7. `portainer_get_tags`(no arguments)
+8. `portainer_get_webhooks`(no arguments)
+9. `portainer_update_resource_control`(control_id; optional params_json)
+10. `portainer_update_webhook`(webhook_id; optional params_json)
 
 ### administer-portainer
 

@@ -244,6 +244,7 @@ EXPECTED_WRITE_VERB_READS = frozenset(
         "portainer_check_ldap",
         "portainer_configure_registry",
         "portainer_drain_kubernetes_node",
+        "portainer_get_template_file",
         "portainer_git_fetch_custom_template",
         "portainer_install_helm_chart",
         "portainer_migrate_stack",

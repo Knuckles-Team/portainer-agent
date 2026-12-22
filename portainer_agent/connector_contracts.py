@@ -1547,12 +1547,6 @@ CONTRACTS: tuple[ToolUseContract, ...] = (
                     Refusal("not_found", "the named object does not exist"),
                 ),
             ),
-            ToolStep(
-                "portainer_get_resource_controls",
-                params=(),
-                result=("result",),
-                refusals=(),
-            ),
             ToolStep("portainer_get_tags", params=(), result=("result",), refusals=()),
             ToolStep(
                 "portainer_get_webhooks",
@@ -2014,7 +2008,6 @@ LINKS: tuple[SurfaceLink, ...] = (
             "portainer_delete_resource_control",
             "portainer_delete_tag",
             "portainer_delete_webhook",
-            "portainer_get_resource_controls",
             "portainer_get_tags",
             "portainer_get_webhooks",
             "portainer_update_resource_control",

@@ -9,9 +9,10 @@ class Api(BaseApiClient):
         """List app templates."""
         return self._get("templates")
 
+    # Row: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R012
     def get_template_file(self, template_id: int) -> dict:
         """Get template compose file."""
-        return self._get(f"templates/{template_id}/file")
+        return self._post(f"templates/{template_id}/file")
 
     def get_helm_templates(self, repo: str) -> Any:
         """List the Helm charts of one chart repository (its URL, required)."""
