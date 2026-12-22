@@ -349,7 +349,8 @@ def test_config_reads_serve_closed_named_models():
             assert schema.get("type") == "object"
             assert schema.get("additionalProperties") is False
             assert schema.get("required") == ["items", "count"]
-            items = schema["properties"]["items"]["items"]
+            (array,) = schema["properties"]["items"]["allOf"]
+            items = array["items"]
             assert items.get("type") == "object"
             assert items.get("additionalProperties") is False
             assert set(items.get("properties") or {}) == set(model.__annotations__)
@@ -663,3 +664,19 @@ def test_hand_written_writes_carry_the_declaration():
     functions = {name: tool.fn for name, tool in registered_tools(server).items()}
     for name in EXPECTED_HAND_WRITTEN_WRITES:
         assert is_declared_destructive(functions[name]), name
+
+
+# spec: CONN-PORTAINER-AGENT-CONNECTOR-CONTENT-R011
+def test_every_data_resource_has_an_ontology_class():
+    """A resource without a class would make the connector pack unbuildable."""
+
+    async def read():
+        server = build_server("portainer_agent", command_args=[])[1]
+        async with Client(server) as client:
+            return await client.read_resource("connector://resources")
+
+    document = json.loads(asyncio.run(read())[0].text)
+    unmapped = [
+        item["name"] for item in document["descriptors"] if not item["ontology_class"]
+    ]
+    assert unmapped == []

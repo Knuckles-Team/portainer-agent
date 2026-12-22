@@ -492,6 +492,28 @@ def closed_list_schema(model: type) -> dict[str, Any]:
     }
 
 
+#: Field names from which the SDK recognises a record.
+_RECORD_KEYS = frozenset({"id", "key", "name", "number", "slug", "uuid"})
+
+
+def tool_only_schema(schema: dict[str, Any]) -> dict[str, Any]:
+    """The same schema, not offered to the graph as a data resource.
+
+    The SDK turns every read whose schema describes keyed records into a data
+    resource, and refuses the connector pack when no ontology class matches.
+    A closed reply is for the caller; publishing its records to the graph is a
+    separate decision. ``allOf`` with one member means the same to a client and
+    keeps the read out of that derivation.
+    """
+    properties = {
+        name: {"allOf": [value]}
+        if value.get("type") == "array" or name in _RECORD_KEYS or name.endswith("_id")
+        else value
+        for name, value in schema["properties"].items()
+    }
+    return {**schema, "properties": properties}
+
+
 def enforce_served_effects(mcp: Any) -> None:
     """Post-registration pass: align every served tool with the effect table
     and serve each modeled read's closed schema, in place. A served tool
@@ -516,7 +538,7 @@ def enforce_served_effects(mcp: Any) -> None:
             destructive_operation(component.fn)
         model = CLOSED_OUTPUT_MODELS.get(tool_name)
         if model is not None:
-            component.output_schema = (
+            component.output_schema = tool_only_schema(
                 closed_list_schema(model)
                 if tool_name in LIST_MODELS
                 else closed_object_schema(model)
